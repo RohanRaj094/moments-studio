@@ -1,0 +1,1136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Moments' Studio | Royal Indian Wedding Film &amp; Reel Editing</title>
+  <link rel="icon" type="image/svg+xml" href="assets/moments-logo.svg?v=20261217" />
+  <meta
+    name="description"
+    content="Luxury Indian wedding cinematography and film-editing portfolio. Crafting Wedding Highlight Films, Full Wedding Films, and Wedding Instagram Reels with timeless editorial storytelling."
+  />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Manrope:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css?v=20261217c" />
+</head>
+<body>
+  <!-- Floating Indian Flower Petals Canvas -->
+  <canvas id="petalsCanvas" class="petals-canvas" aria-hidden="true"></canvas>
+
+  <!-- Custom Indian Wedding Mandala-Lotus Cursor (Desktop Pointer Only) -->
+  <div class="custom-cursor" id="customCursor" aria-hidden="true">
+    <div class="cursor-ring" id="cursorRing">
+      <svg class="cursor-wedding-crest" viewBox="0 0 64 64" aria-hidden="true">
+        <!-- Outer subtle ivory contrast halo + dark wedding ring & gold inner hairline -->
+        <circle cx="32" cy="32" r="25.5" class="crest-halo" />
+        <circle cx="32" cy="32" r="24" class="crest-outer" />
+        <circle cx="32" cy="32" r="19" class="crest-inner-gold" />
+        <!-- 8-petal Indian Wedding Lotus / Mandala Motif -->
+        <g class="crest-petals">
+          <path d="M32 6 Q36 16 32 24 Q28 16 32 6 Z" />
+          <path d="M32 58 Q36 48 32 40 Q28 48 32 58 Z" />
+          <path d="M6 32 Q16 36 24 32 Q16 28 6 32 Z" />
+          <path d="M58 32 Q48 36 40 32 Q48 28 58 32 Z" />
+          <path d="M13.6 13.6 Q22.5 17.5 26.3 26.3 Q17.5 22.5 13.6 13.6 Z" />
+          <path d="M50.4 50.4 Q41.5 46.5 37.7 37.7 Q46.5 41.5 50.4 50.4 Z" />
+          <path d="M50.4 13.6 Q46.5 22.5 37.7 26.3 Q41.5 17.5 50.4 13.6 Z" />
+          <path d="M13.6 50.4 Q17.5 41.5 26.3 37.7 Q22.5 46.5 13.6 50.4 Z" />
+        </g>
+        <!-- Delicate gold bindu dots at cardinal tips -->
+        <g class="crest-dots">
+          <circle cx="32" cy="3.5" r="1.6" />
+          <circle cx="32" cy="60.5" r="1.6" />
+          <circle cx="3.5" cy="32" r="1.6" />
+          <circle cx="60.5" cy="32" r="1.6" />
+        </g>
+      </svg>
+      <span class="cursor-label" id="cursorLabel" data-i18n="cursorPlayFilm">PLAY FILM</span>
+    </div>
+    <div class="cursor-dot" id="cursorDot"></div>
+  </div>
+
+  <!-- Reusable SVG Ornament Symbols -->
+  <svg class="svg-defs" aria-hidden="true" focusable="false">
+    <defs>
+      <symbol id="ornament-lotus" viewBox="0 0 100 56">
+        <g fill="none" stroke="currentColor" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round">
+          <!-- Subtle layered fill on central & inner petals for depth -->
+          <path d="M50 7 C43.5 17 43.5 30 50 38 C56.5 30 56.5 17 50 7 Z" fill="currentColor" fill-opacity="0.12" />
+          <path d="M50 38 C40 32 34.5 22 36.5 12.5 C42.8 17.5 47.4 26 50 38 Z" fill="currentColor" fill-opacity="0.06" />
+          <path d="M50 38 C60 32 65.5 22 63.5 12.5 C57.2 17.5 52.6 26 50 38 Z" fill="currentColor" fill-opacity="0.06" />
+
+          <!-- Delicate back crown tips -->
+          <path d="M43 17.5 C43.8 13.5 45.4 10.8 47.2 9.6" stroke-opacity="0.75" />
+          <path d="M57 17.5 C56.2 13.5 54.6 10.8 52.8 9.6" stroke-opacity="0.75" />
+
+          <!-- Center petal vein -->
+          <path d="M50 14 L50 34" stroke-opacity="0.6" />
+
+          <!-- Middle symmetrical petals -->
+          <path d="M50 39 C35.5 36 26 27 23.5 17 C31.5 20 41 27.5 50 39 Z" />
+          <path d="M50 39 C64.5 36 74 27 76.5 17 C68.5 20 59 27.5 50 39 Z" />
+
+          <!-- Outer wide resting petals -->
+          <path d="M50 40 C32 40 18 35 11.5 25.5 C21.5 26 35 31 50 40 Z" />
+          <path d="M50 40 C68 40 82 35 88.5 25.5 C78.5 26 65 31 50 40 Z" />
+
+          <!-- Symmetrical lotus cradle & side curls -->
+          <path d="M23 44 Q50 50 77 44" />
+          <path d="M36 46.5 Q50 51.5 64 46.5" stroke-opacity="0.55" />
+
+          <!-- Precision Bindu Accent Dots -->
+          <circle cx="50" cy="3.5" r="1.35" fill="currentColor" stroke="none" />
+          <circle cx="50" cy="51.8" r="1.8" fill="currentColor" stroke="none" />
+          <circle cx="17.5" cy="42.2" r="1.25" fill="currentColor" stroke="none" />
+          <circle cx="82.5" cy="42.2" r="1.25" fill="currentColor" stroke="none" />
+        </g>
+      </symbol>
+
+      <symbol id="ornament-corner" viewBox="0 0 80 80">
+        <g fill="none" stroke="currentColor" stroke-width="1.15" stroke-linecap="round">
+          <path d="M4 76 L4 18 Q4 4 18 4 L76 4" />
+          <path d="M10 64 L10 20 Q10 10 20 10 L64 10" stroke-opacity="0.55" />
+          <path d="M14 28 C14 17 26 14 31 20 C35 25 28 33 21 30 C18 28 18 23 22 22" />
+          <circle cx="14" cy="14" r="2" fill="currentColor" />
+          <circle cx="42" cy="10" r="1.3" fill="currentColor" />
+          <circle cx="10" cy="42" r="1.3" fill="currentColor" />
+        </g>
+      </symbol>
+
+      <symbol id="ornament-mandala" viewBox="0 0 400 400">
+        <g fill="none" stroke="currentColor" stroke-width="0.9">
+          <circle cx="200" cy="200" r="186" stroke-dasharray="3 6" />
+          <circle cx="200" cy="200" r="168" />
+          <circle cx="200" cy="200" r="132" stroke-opacity="0.65" />
+          <circle cx="200" cy="200" r="96" />
+          <circle cx="200" cy="200" r="56" stroke-dasharray="2 4" />
+          <circle cx="200" cy="200" r="24" />
+          <g stroke-opacity="0.85">
+            <path d="M200 14 Q218 70 200 126 Q182 70 200 14 Z" />
+            <path d="M200 386 Q218 330 200 274 Q182 330 200 386 Z" />
+            <path d="M14 200 Q70 218 126 200 Q70 182 14 200 Z" />
+            <path d="M386 200 Q330 218 274 200 Q330 182 386 200 Z" />
+            <path d="M68 68 Q120 96 148 148 Q96 120 68 68 Z" />
+            <path d="M332 68 Q280 96 252 148 Q304 120 332 68 Z" />
+            <path d="M68 332 Q120 304 148 252 Q96 280 68 332 Z" />
+            <path d="M332 332 Q280 304 252 252 Q304 280 332 332 Z" />
+          </g>
+        </g>
+      </symbol>
+
+    </defs>
+  </svg>
+
+  <!-- Header / Navigation -->
+  <header class="site-header" id="top">
+    <div class="container nav-container">
+      <a href="#top" class="brand" aria-label="Moments' Studio Home">
+        <span class="brand-crest">
+          <img
+            src="assets/moments-logo.svg?v=20261217"
+            alt="Moments' Studio Logo"
+            class="brand-logo-svg"
+          />
+        </span>
+        <span class="brand-text">
+          <span class="brand-name" data-studio-name>Moments' Studio</span>
+          <span class="brand-sub" data-studio-tagline data-i18n="brandSub">
+            Indian Wedding Film &amp; Reel Atelier
+          </span>
+        </span>
+      </a>
+
+      <div class="nav-right">
+        <a href="#work" class="header-films-btn magnetic-btn gold-ripple" data-magnetic>
+          <span data-i18n="heroBtnWatch">Watch Featured Films</span>
+        </a>
+        <a href="#contact" class="header-book-btn magnetic-btn gold-ripple" data-magnetic>
+          <span data-i18n="heroBtnBook">Book Your Edit</span>
+        </a>
+
+        <!-- "i" Language Switcher (English / Hindi / Hinglish) -->
+        <div class="lang-switcher" id="langSwitcher">
+          <button
+            type="button"
+            class="lang-btn gold-ripple"
+            id="langBtn"
+            aria-haspopup="true"
+            aria-expanded="false"
+            aria-label="Change Language (English, Hindi, Hinglish)"
+            title="Change Language"
+          >
+            <span class="lang-i-icon" aria-hidden="true">i</span>
+            <span class="lang-code" id="langCode">EN</span>
+          </button>
+
+          <div class="lang-menu" id="langMenu" role="menu" hidden>
+            <p class="lang-menu-title">Select Language</p>
+            <button type="button" class="lang-option active" data-lang="en" role="menuitem">
+              <span>English</span>
+              <small>EN</small>
+            </button>
+            <button type="button" class="lang-option" data-lang="hi" role="menuitem">
+              <span>हिन्दी (Hindi)</span>
+              <small>हिं</small>
+            </button>
+            <button type="button" class="lang-option" data-lang="hinglish" role="menuitem">
+              <span>Hinglish</span>
+              <small>HIN</small>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section class="hero" id="hero">
+      <!-- Designer Royal Jhummar & Mercury Fairy-Light Toran -->
+      <div class="hero-garland" data-parallax="0.05" aria-hidden="true">
+        <svg viewBox="0 0 1440 116" preserveAspectRatio="xMidYMin slice">
+          <defs>
+            <radialGradient id="mercuryGlow" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#FFFDF5" stop-opacity="1" />
+              <stop offset="26%" stop-color="#FFE082" stop-opacity="0.95" />
+              <stop offset="56%" stop-color="#F5A623" stop-opacity="0.45" />
+              <stop offset="100%" stop-color="#F5A623" stop-opacity="0" />
+            </radialGradient>
+
+            <linearGradient id="goldWireGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#8F6B35" />
+              <stop offset="50%" stop-color="#E8C678" />
+              <stop offset="100%" stop-color="#8F6B35" />
+            </linearGradient>
+
+            <!-- Ornate Teardrop Mercury Lantern Drop -->
+            <g id="designerLantern">
+              <circle cy="18" r="24" fill="url(#mercuryGlow)" />
+              <line x1="0" y1="0" x2="0" y2="9" stroke="#9B753D" stroke-width="1" />
+              <path d="M-3.5 9 L3.5 9 L2.2 12 L-2.2 12 Z" fill="#8F6B35" />
+              <path
+                d="M0 12 C4.2 15.5 4.8 20.5 0 24.5 C-4.8 20.5 -4.2 15.5 0 12 Z"
+                fill="#FFFDF2"
+                stroke="#E8B954"
+                stroke-width="0.9"
+              />
+              <path d="M0 7 L0.7 17 L7 18 L0.7 19 L0 29 L-0.7 19 L-7 18 L-0.7 17 Z" fill="#FFFDF4" fill-opacity="0.7" />
+            </g>
+
+            <!-- Dainty Pearl & Fairy Light Drop -->
+            <g id="designerDrop">
+              <circle cy="11" r="15" fill="url(#mercuryGlow)" />
+              <line x1="0" y1="0" x2="0" y2="6" stroke="#A67F45" stroke-width="0.85" />
+              <circle cy="6.2" r="1.4" fill="#C9A362" />
+              <circle cy="11" r="3.1" fill="#FFFDF5" stroke="#F5C45E" stroke-width="0.6" />
+            </g>
+          </defs>
+
+          <!-- Triple-Layered Royal Braided Wire Swags -->
+          <path
+            d="M-10 8 Q180 62 360 12 Q540 62 720 12 Q900 62 1080 12 Q1260 62 1450 8"
+            fill="none"
+            stroke="url(#goldWireGrad)"
+            stroke-width="1.55"
+            stroke-opacity="0.85"
+          />
+          <path
+            d="M-10 12 Q180 74 360 18 Q540 74 720 18 Q900 74 1080 18 Q1260 74 1450 12"
+            fill="none"
+            stroke="#C9A362"
+            stroke-width="1"
+            stroke-opacity="0.58"
+            stroke-dasharray="2 4"
+          />
+          <path
+            d="M-10 5 Q90 36 180 38 Q270 36 360 10 Q450 36 540 38 Q630 36 720 10 Q810 36 900 38 Q990 36 1080 10 Q1170 36 1260 38 Q1350 36 1450 5"
+            fill="none"
+            stroke="#751D2F"
+            stroke-width="0.85"
+            stroke-opacity="0.32"
+          />
+
+          <!-- Marigold & Maroon Beaded Accents Along Swag Peaks -->
+          <g fill="#C9A362" stroke="#751D2F" stroke-width="0.6">
+            <circle cx="360" cy="12" r="3.4" />
+            <circle cx="720" cy="12" r="3.8" />
+            <circle cx="1080" cy="12" r="3.4" />
+          </g>
+
+          <!-- Hanging Ornate Crystal Lantern Drops (Group A) -->
+          <g class="mercury-bulbs-a">
+            <use href="#designerLantern" x="180" y="38" />
+            <use href="#designerLantern" x="360" y="16" />
+            <use href="#designerLantern" x="540" y="38" />
+            <use href="#designerLantern" x="720" y="16" />
+            <use href="#designerLantern" x="900" y="38" />
+            <use href="#designerLantern" x="1080" y="16" />
+            <use href="#designerLantern" x="1260" y="38" />
+          </g>
+
+          <!-- Secondary Graduated Fairy Drops (Group B) -->
+          <g class="mercury-bulbs-b">
+            <use href="#designerDrop" x="65" y="22" />
+            <use href="#designerDrop" x="122" y="33" />
+            <use href="#designerDrop" x="238" y="33" />
+            <use href="#designerDrop" x="295" y="22" />
+            <use href="#designerDrop" x="425" y="22" />
+            <use href="#designerDrop" x="482" y="33" />
+            <use href="#designerDrop" x="598" y="33" />
+            <use href="#designerDrop" x="655" y="22" />
+            <use href="#designerDrop" x="785" y="22" />
+            <use href="#designerDrop" x="842" y="33" />
+            <use href="#designerDrop" x="958" y="33" />
+            <use href="#designerDrop" x="1015" y="22" />
+            <use href="#designerDrop" x="1145" y="22" />
+            <use href="#designerDrop" x="1202" y="33" />
+            <use href="#designerDrop" x="1318" y="33" />
+            <use href="#designerDrop" x="1375" y="22" />
+          </g>
+
+          <!-- Extra Delicate Dew Drops Hanging Lower in Arch Centers (Group C) -->
+          <g class="mercury-bulbs-c">
+            <use href="#designerDrop" x="94" y="42" />
+            <use href="#designerDrop" x="266" y="42" />
+            <use href="#designerDrop" x="454" y="42" />
+            <use href="#designerDrop" x="626" y="42" />
+            <use href="#designerDrop" x="814" y="42" />
+            <use href="#designerDrop" x="986" y="42" />
+            <use href="#designerDrop" x="1174" y="42" />
+            <use href="#designerDrop" x="1346" y="42" />
+          </g>
+        </svg>
+      </div>
+
+      <div class="hero-mandala" data-parallax="0.14" aria-hidden="true">
+        <svg viewBox="0 0 400 400">
+          <use href="#ornament-mandala" />
+        </svg>
+      </div>
+
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <div class="hero-eyebrow-wrap reveal-stagger">
+            <span class="gold-hairline"></span>
+            <p class="eyebrow" data-i18n="heroEyebrow">
+              Luxury Indian Wedding Cinematography &amp; Post-Production
+            </p>
+          </div>
+
+          <h1 class="hero-title reveal-stagger" data-i18n-html="heroTitle">
+            Every Wedding Deserves a <em>Timeless Story.</em>
+          </h1>
+
+          <p class="hero-lead reveal-stagger" data-i18n="heroLead">
+            Transforming beautiful wedding moments into cinematic memories through thoughtful
+            storytelling, elegant editing and emotional filmmaking.
+          </p>
+
+          <div class="ornament-divider reveal-stagger" aria-hidden="true">
+            <span class="line"></span>
+            <svg class="lotus-icon" viewBox="0 0 100 56"><use href="#ornament-lotus" /></svg>
+            <span class="line"></span>
+          </div>
+
+          <div class="hero-highlights reveal-stagger">
+            <div class="highlight-item">
+              <span class="highlight-kicker" data-i18n="heroStat1Kicker">Specialized Craft</span>
+              <strong data-i18n="heroStat1Val">3+ Years Wedding Editing</strong>
+            </div>
+            <div class="highlight-item">
+              <span class="highlight-kicker" data-i18n="heroStat2Kicker">Signature Formats</span>
+              <strong data-i18n="heroStat2Val">Highlights, Films &amp; Reels</strong>
+            </div>
+            <div class="highlight-item">
+              <span class="highlight-kicker" data-i18n="heroStat3Kicker">Studios &amp; Couples</span>
+              <strong data-i18n="heroStat3Val">India &amp; Destination Worldwide</strong>
+            </div>
+          </div>
+        </div>
+
+        <!-- Framed Jharokha Arch Cinematic Wedding Film Preview -->
+        <div class="hero-visual reveal-frame">
+          <div class="royal-cinema-frame royal-arch-frame" data-tilt data-cursor="film">
+            <svg class="corner-ornament corner-bl" viewBox="0 0 80 80" aria-hidden="true">
+              <use href="#ornament-corner" />
+            </svg>
+            <svg class="corner-ornament corner-br" viewBox="0 0 80 80" aria-hidden="true">
+              <use href="#ornament-corner" />
+            </svg>
+
+            <div class="arch-crown" aria-hidden="true">
+              <svg viewBox="0 0 100 56"><use href="#ornament-lotus" /></svg>
+            </div>
+
+            <div class="cinema-inner">
+              <img
+                id="heroShowreelImg"
+                src="assets/hero-film-frame.jpg"
+                alt="Royal Indian wedding film preview frame"
+                class="cinema-poster"
+                fetchpriority="high"
+                decoding="async"
+              />
+              <div class="cinema-scrim"></div>
+
+              <div class="cinema-top">
+                <span class="pill-royal" id="heroShowreelCategory" data-i18n="heroReelCat">
+                  Signature Showreel
+                </span>
+                <span class="pill-duration" id="heroShowreelDuration">01:45</span>
+              </div>
+
+              <button
+                type="button"
+                id="heroShowreelBtn"
+                class="play-seal gold-ripple"
+                data-cursor="film"
+                aria-label="Play Featured Wedding Showreel"
+              >
+                <span class="play-seal-ring"></span>
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M8 5v14l11-7z" />
+                </svg>
+              </button>
+
+              <div class="cinema-bottom">
+                <p class="cinema-location" id="heroShowreelLocation" data-i18n="heroReelLoc">
+                  Udaipur &bull; Jaipur &bull; Destination Weddings
+                </p>
+                <h2 id="heroShowreelTitle" data-i18n="heroReelTitle">Royal Indian Wedding Showreel</h2>
+              </div>
+            </div>
+          </div>
+
+          <!-- Designer Royal Atelier Wax Seal -->
+          <div class="atelier-wax-seal" aria-hidden="true">
+            <span class="wax-ring"></span>
+            <span class="wax-core">
+              <small>ATELIER</small>
+              <strong>3+ YRS</strong>
+            </span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Designer Editorial Marquee Ribbon -->
+    <div class="editorial-ribbon" aria-hidden="true">
+      <div class="ribbon-track">
+        <span>Wedding Highlight Films</span><span class="ribbon-sep">&#10022;</span>
+        <span><em>Royal Indian Storytelling</em></span><span class="ribbon-sep">&#10022;</span>
+        <span>Udaipur &bull; Jaipur &bull; Goa</span><span class="ribbon-sep">&#10022;</span>
+        <span>Instagram Wedding Reels</span><span class="ribbon-sep">&#10022;</span>
+        <span><em>Bespoke Colour Grading</em></span><span class="ribbon-sep">&#10022;</span>
+        <span>Destination Weddings Worldwide</span><span class="ribbon-sep">&#10022;</span>
+        <span>Wedding Highlight Films</span><span class="ribbon-sep">&#10022;</span>
+        <span><em>Royal Indian Storytelling</em></span><span class="ribbon-sep">&#10022;</span>
+        <span>Udaipur &bull; Jaipur &bull; Goa</span><span class="ribbon-sep">&#10022;</span>
+        <span>Instagram Wedding Reels</span><span class="ribbon-sep">&#10022;</span>
+        <span><em>Bespoke Colour Grading</em></span><span class="ribbon-sep">&#10022;</span>
+        <span>Destination Weddings Worldwide</span><span class="ribbon-sep">&#10022;</span>
+      </div>
+    </div>
+
+    <!-- Portfolio Section: Burgundy Royal Theatre with Exactly 3 Featured Wedding Films -->
+    <section class="section section-burgundy textile-surface" id="work">
+      <div class="section-mandala-bg" data-parallax="0.1" aria-hidden="true">
+        <svg viewBox="0 0 400 400"><use href="#ornament-mandala" /></svg>
+      </div>
+
+      <div class="container">
+        <div class="section-header section-header-center reveal-up">
+          <p class="eyebrow eyebrow-gold" data-i18n="workEyebrow">The Screening Room</p>
+          <h2 data-i18n-html="workTitle">Three Featured Wedding <em>Films</em></h2>
+          <p class="section-note" data-i18n-html="workNote">
+            Select any film below to enter the full-screen theatre experience. Easily swap in your
+            own three wedding videos anytime in <code>films-config.js</code>.
+          </p>
+          <div class="ornament-divider ornament-divider-light" aria-hidden="true">
+            <span class="line"></span>
+            <svg class="lotus-icon" viewBox="0 0 100 56"><use href="#ornament-lotus" /></svg>
+            <span class="line"></span>
+          </div>
+        </div>
+
+        <!-- Exactly Three Featured Wedding Films -->
+        <div class="featured-films-grid" id="featuredFilmsGrid">
+          <!-- Film 1 -->
+          <article class="film-card reveal-card" data-film-index="0" data-tilt data-cursor="film">
+            <div class="film-media">
+              <img
+                src="assets/film-highlight.jpg"
+                alt="Aarav and Meera — Lake Palace Vows Wedding Highlight Film"
+                loading="lazy"
+              />
+              <div class="film-scrim"></div>
+              <span class="film-category-tag" data-i18n="film0Cat">Wedding Highlight Film</span>
+              <span class="film-duration-tag">04:45</span>
+              <button
+                type="button"
+                class="film-play-btn gold-ripple"
+                data-play-film="0"
+                aria-label="Play Wedding Highlight Film"
+              >
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" /></svg>
+              </button>
+            </div>
+            <div class="film-meta-body">
+              <div class="film-meta-top">
+                <p class="film-location">
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M12 21s7-6.2 7-11.5A7 7 0 1 0 5 9.5C5 14.8 12 21 12 21Z" />
+                    <circle cx="12" cy="9.5" r="2.2" />
+                  </svg>
+                  <span data-i18n="film0Loc">Udaipur, Rajasthan</span>
+                </p>
+                <span class="film-roman">I</span>
+              </div>
+              <h3 data-i18n="film0Title">Aarav &amp; Meera — Lake Palace Vows</h3>
+              <p class="film-excerpt" data-i18n="film0Desc">
+                An intimate dusk wedding highlight weaving handwritten vows, lakeside pheras,
+                ambient temple bells, and warm candlelight cinematography.
+              </p>
+            </div>
+          </article>
+
+          <!-- Film 2 -->
+          <article class="film-card reveal-card" data-film-index="1" data-tilt data-cursor="film">
+            <div class="film-media">
+              <img
+                src="assets/film-cinematic.jpg"
+                alt="Vikramaditya and Ananya — Heritage Courtyard Cinematic Wedding Film"
+                loading="lazy"
+              />
+              <div class="film-scrim"></div>
+              <span class="film-category-tag" data-i18n="film1Cat">Cinematic Wedding Film</span>
+              <span class="film-duration-tag">18:30</span>
+              <button
+                type="button"
+                class="film-play-btn gold-ripple"
+                data-play-film="1"
+                aria-label="Play Cinematic Wedding Film"
+              >
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" /></svg>
+              </button>
+            </div>
+            <div class="film-meta-body">
+              <div class="film-meta-top">
+                <p class="film-location">
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M12 21s7-6.2 7-11.5A7 7 0 1 0 5 9.5C5 14.8 12 21 12 21Z" />
+                    <circle cx="12" cy="9.5" r="2.2" />
+                  </svg>
+                  <span data-i18n="film1Loc">Jaipur, Rajasthan</span>
+                </p>
+                <span class="film-roman">II</span>
+              </div>
+              <h3 data-i18n="film1Title">Vikramaditya &amp; Ananya — Heritage Courtyard</h3>
+              <p class="film-excerpt" data-i18n="film1Desc">
+                A royal multi-day wedding feature balancing sweeping architectural frames, family
+                speeches, and crisp multi-cam ceremony sync.
+              </p>
+            </div>
+          </article>
+
+          <!-- Film 3 -->
+          <article class="film-card reveal-card" data-film-index="2" data-tilt data-cursor="film">
+            <div class="film-media">
+              <img
+                src="assets/film-reel.jpg"
+                alt="Rhea and Kabir — Sangeet and Bridal Entry Wedding Instagram Reel"
+                loading="lazy"
+              />
+              <div class="film-scrim"></div>
+              <span class="film-category-tag" data-i18n="film2Cat">Wedding Instagram Reels</span>
+              <span class="film-duration-tag">00:42</span>
+              <button
+                type="button"
+                class="film-play-btn gold-ripple"
+                data-play-film="2"
+                aria-label="Play Wedding Instagram Reel"
+              >
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" /></svg>
+              </button>
+            </div>
+            <div class="film-meta-body">
+              <div class="film-meta-top">
+                <p class="film-location">
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M12 21s7-6.2 7-11.5A7 7 0 1 0 5 9.5C5 14.8 12 21 12 21Z" />
+                    <circle cx="12" cy="9.5" r="2.2" />
+                  </svg>
+                  <span data-i18n="film2Loc">Jodhpur &amp; Goa</span>
+                </p>
+                <span class="film-roman">III</span>
+              </div>
+              <h3 data-i18n="film2Title">Rhea &amp; Kabir — Sangeet &amp; Bridal Entry</h3>
+              <p class="film-excerpt" data-i18n="film2Desc">
+                A beat-synced vertical wedding reel crafted for high retention—blending smooth
+                speed ramps, lehenga twirls, and gold-toned highlights.
+              </p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="section" id="services">
+      <div class="container">
+        <div class="section-header section-header-center reveal-up">
+          <p class="eyebrow" data-i18n="servicesEyebrow">Bespoke Post-Production</p>
+          <h2 data-i18n-html="servicesTitle">Wedding Editing <em>Services</em></h2>
+          <p class="section-note" data-i18n="servicesNote">
+            Every ceremony carries its own cadence—from intimate Haldi laughter and electric Sangeet
+            nights to sacred vows under the mandap.
+          </p>
+          <div class="ornament-divider" aria-hidden="true">
+            <span class="line"></span>
+            <svg class="lotus-icon" viewBox="0 0 100 56"><use href="#ornament-lotus" /></svg>
+            <span class="line"></span>
+          </div>
+        </div>
+
+        <div class="services-grid">
+          <article class="service-card reveal-card">
+            <svg class="service-corner" viewBox="0 0 80 80" aria-hidden="true">
+              <use href="#ornament-corner" />
+            </svg>
+            <span class="service-num">01</span>
+            <h3 data-i18n="srv1Title">Wedding Highlight Films</h3>
+            <p data-i18n="srv1Desc">
+              3–7 minute emotional story-driven highlights weaving vows, speeches, rituals, and
+              bespoke music cues into an heirloom film.
+            </p>
+            <span class="service-tag" data-i18n="srv1Tag">Narrative Storytelling</span>
+          </article>
+
+          <article class="service-card reveal-card">
+            <svg class="service-corner" viewBox="0 0 80 80" aria-hidden="true">
+              <use href="#ornament-corner" />
+            </svg>
+            <span class="service-num">02</span>
+            <h3 data-i18n="srv2Title">Full Wedding Films</h3>
+            <p data-i18n="srv2Desc">
+              15–45+ minute documentary and cinematic feature edits preserving every sacred ritual,
+              family blessing, and reception toast in sequence.
+            </p>
+            <span class="service-tag" data-i18n="srv2Tag">Complete Ceremony Archive</span>
+          </article>
+
+          <article class="service-card reveal-card">
+            <svg class="service-corner" viewBox="0 0 80 80" aria-hidden="true">
+              <use href="#ornament-corner" />
+            </svg>
+            <span class="service-num">03</span>
+            <h3 data-i18n="srv3Title">Instagram Wedding Reels</h3>
+            <p data-i18n="srv3Desc">
+              Beat-synced 9:16 vertical edits for Haldi, Mehendi, Sangeet, Bridal Entry, and
+              Next-Day Reveals built to shine on Instagram.
+            </p>
+            <span class="service-tag" data-i18n="srv3Tag">48–72 Hr Express Delivery</span>
+          </article>
+
+          <article class="service-card reveal-card">
+            <svg class="service-corner" viewBox="0 0 80 80" aria-hidden="true">
+              <use href="#ornament-corner" />
+            </svg>
+            <span class="service-num">04</span>
+            <h3 data-i18n="srv4Title">Cinematic Trailer Editing</h3>
+            <p data-i18n="srv4Desc">
+              High-impact 60–120 second wedding trailers designed with dramatic risers, voiceover
+              hooks, and breathtaking visual pacing.
+            </p>
+            <span class="service-tag" data-i18n="srv4Tag">High-Emotion Teasers</span>
+          </article>
+
+          <article class="service-card reveal-card">
+            <svg class="service-corner" viewBox="0 0 80 80" aria-hidden="true">
+              <use href="#ornament-corner" />
+            </svg>
+            <span class="service-num">05</span>
+            <h3 data-i18n="srv5Title">Multi-Camera Wedding Editing</h3>
+            <p data-i18n="srv5Desc">
+              Seamless timecode and audio synchronization across 2 to 5 camera angles for pheras,
+              nikah, church vows, and sangeet performances.
+            </p>
+            <span class="service-tag" data-i18n="srv5Tag">Precision Studio Sync</span>
+          </article>
+
+          <article class="service-card reveal-card">
+            <svg class="service-corner" viewBox="0 0 80 80" aria-hidden="true">
+              <use href="#ornament-corner" />
+            </svg>
+            <span class="service-num">06</span>
+            <h3 data-i18n="srv6Title">Colour Grading &amp; Sound Design</h3>
+            <p data-i18n="srv6Desc">
+              Consistent film-inspired skin tones across mixed lighting, paired with clean dialogue
+              mastering and layered ambient wedding SFX.
+            </p>
+            <span class="service-tag" data-i18n="srv6Tag">Warm Editorial Finish</span>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Dynamic Editing Craft & Colour Visualizer Section -->
+    <section class="section section-burgundy textile-surface" id="visualizer">
+      <div class="container">
+        <div class="section-header section-header-center reveal-up">
+          <p class="eyebrow eyebrow-gold" data-i18n="vizEyebrow">Interactive Editing Studio</p>
+          <h2 data-i18n-html="vizTitle">Live Story Pacing &amp; <em>Colour Craft</em></h2>
+          <p class="section-note" data-i18n="vizNote">
+            Explore how raw wedding footage transforms through emotional story pacing, beat-synced
+            audio design, and warm cinematic colour grading.
+          </p>
+          <div class="ornament-divider ornament-divider-light" aria-hidden="true">
+            <span class="line"></span>
+            <svg class="lotus-icon" viewBox="0 0 100 56"><use href="#ornament-lotus" /></svg>
+            <span class="line"></span>
+          </div>
+        </div>
+
+        <div class="visualizer-grid">
+          <!-- Left: Interactive NLE Wedding Timeline & Live Audio Waveform -->
+          <div class="viz-panel reveal-card">
+            <div class="viz-panel-head">
+              <div>
+                <span class="viz-kicker" data-i18n="vizTimelineKicker">Dynamic Timeline Preview</span>
+                <h3 id="vizModeTitle" data-i18n="vizModeHighlight">Wedding Highlight Arc</h3>
+              </div>
+              <button
+                type="button"
+                class="viz-play-toggle gold-ripple"
+                id="vizPlayBtn"
+                aria-label="Toggle timeline playback"
+              >
+                <span id="vizPlayIcon">&#9646;&#9646;</span>
+                <span id="vizPlayText" data-i18n="vizPause">Pause</span>
+              </button>
+            </div>
+
+            <!-- Mode Selector Tabs -->
+            <div class="viz-tabs" role="tablist" aria-label="Editing pace mode">
+              <button
+                type="button"
+                class="viz-tab active"
+                data-viz-mode="highlight"
+                role="tab"
+                aria-selected="true"
+                data-i18n="vizTabHighlight"
+              >
+                Highlight Film
+              </button>
+              <button
+                type="button"
+                class="viz-tab"
+                data-viz-mode="reel"
+                role="tab"
+                aria-selected="false"
+                data-i18n="vizTabReel"
+              >
+                Sangeet Reel
+              </button>
+              <button
+                type="button"
+                class="viz-tab"
+                data-viz-mode="full"
+                role="tab"
+                aria-selected="false"
+                data-i18n="vizTabFull"
+              >
+                Full Ceremony
+              </button>
+            </div>
+
+            <!-- Live Story Arc Canvas / Audio Beat Visualizer -->
+            <div class="viz-stage" id="vizStage">
+              <div class="viz-readout">
+                <span class="viz-stage-badge" id="vizActiveChapter" data-i18n="vizChap1">
+                  01 • Morning Prep &amp; Rituals
+                </span>
+                <span class="viz-timecode" id="vizTimecode">00:00 / 04:30</span>
+              </div>
+
+              <canvas id="vizWaveformCanvas" class="viz-waveform" aria-hidden="true"></canvas>
+
+              <!-- Interactive Scrubbable NLE Story Track -->
+              <div class="nle-timeline" id="nleTimeline" aria-label="Interactive editing timeline">
+                <div class="nle-playhead" id="nlePlayhead" style="left: 12%">
+                  <span class="playhead-cap"></span>
+                </div>
+
+                <div class="nle-track-row">
+                  <span class="nle-track-label">V1</span>
+                  <div class="nle-clips" id="nleClips">
+                    <div class="nle-clip is-active" style="flex: 1.1" data-chapter-idx="0">
+                      <span data-i18n="vizClip1">Prep &amp; Haldi</span>
+                    </div>
+                    <div class="nle-clip" style="flex: 1.25" data-chapter-idx="1">
+                      <span data-i18n="vizClip2">Bridal Entry</span>
+                    </div>
+                    <div class="nle-clip" style="flex: 1.4" data-chapter-idx="2">
+                      <span data-i18n="vizClip3">Varmala &amp; Vows</span>
+                    </div>
+                    <div class="nle-clip" style="flex: 1.15" data-chapter-idx="3">
+                      <span data-i18n="vizClip4">Sangeet Peak</span>
+                    </div>
+                    <div class="nle-clip" style="flex: 1.1" data-chapter-idx="4">
+                      <span data-i18n="vizClip5">Emotional Outro</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="nle-track-row nle-audio-row">
+                  <span class="nle-track-label">A1</span>
+                  <div class="nle-audio-bed">
+                    <span data-i18n="vizAudioBed">Vows + Ambient Shehnai + Beat-Synced Score</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Live Craft Telemetry Pills -->
+            <div class="viz-metrics">
+              <div class="viz-metric">
+                <small data-i18n="vizMetricPaceLabel">Cut Rhythm</small>
+                <strong id="vizPaceVal">1.8s – 3.5s Story Cuts</strong>
+              </div>
+              <div class="viz-metric">
+                <small data-i18n="vizMetricAudioLabel">Audio Mix</small>
+                <strong id="vizAudioVal">Vows + Music Swell</strong>
+              </div>
+              <div class="viz-metric">
+                <small data-i18n="vizMetricGradeLabel">Colour Profile</small>
+                <strong id="vizGradeVal">Warm 35mm Ivory &amp; Gold</strong>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: Interactive Raw vs. Royal Colour Grade Comparison Slider -->
+          <div class="viz-panel reveal-card">
+            <div class="viz-panel-head">
+              <div>
+                <span class="viz-kicker" data-i18n="vizCompareKicker">Drag To Compare</span>
+                <h3 data-i18n="vizCompareTitle">Raw Log vs. Royal Colour Grade</h3>
+              </div>
+              <span class="viz-percent-pill" id="comparePercent">52%</span>
+            </div>
+
+            <div class="compare-frame" id="compareFrame">
+              <!-- Graded Layer (Full Frame Underneath) -->
+              <img
+                src="assets/film-highlight.jpg"
+                alt="Final warm royal Indian wedding colour grade"
+                class="compare-img compare-graded"
+                loading="lazy"
+              />
+              <!-- Raw Unedited Layer (Clipped by Slider) -->
+              <div class="compare-raw-wrap" id="compareRawWrap">
+                <img
+                  src="assets/film-highlight.jpg"
+                  alt="Unedited flat camera log footage"
+                  class="compare-img compare-raw"
+                  loading="lazy"
+                />
+              </div>
+
+              <span class="compare-badge compare-badge-left" data-i18n="vizRawLabel">
+                Raw Camera Log
+              </span>
+              <span class="compare-badge compare-badge-right" data-i18n="vizGradedLabel">
+                Final Film Grade
+              </span>
+
+              <!-- Draggable Champagne-Gold Divider Handle -->
+              <div
+                class="compare-divider"
+                id="compareDivider"
+                style="left: 52%"
+                role="slider"
+                tabindex="0"
+                aria-label="Compare raw footage and final wedding colour grade"
+                aria-valuemin="5"
+                aria-valuemax="95"
+                aria-valuenow="52"
+              >
+                <span class="compare-handle" aria-hidden="true">&#8596;</span>
+              </div>
+            </div>
+
+            <p class="compare-caption" data-i18n="vizCompareCaption">
+              Drag the gold divider left or right to preview how flat multi-camera wedding footage is
+              balanced for rich skin tones, marigold warmth, and deep burgundy shadows.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- How It Works Timeline -->
+    <section class="section section-blush-tint" id="process">
+      <div class="container">
+        <div class="section-header section-header-center reveal-up">
+          <p class="eyebrow" data-i18n="processEyebrow">The Atelier Workflow</p>
+          <h2 data-i18n-html="processTitle">How It <em>Works</em></h2>
+          <p class="section-note" data-i18n="processNote">
+            A calm, studio-friendly remote collaboration built for wedding photographers, agencies,
+            and couples anywhere in the world.
+          </p>
+        </div>
+
+        <div class="timeline-wrapper" id="timelineWrapper">
+          <div class="timeline-track" aria-hidden="true">
+            <div class="timeline-progress" id="timelineProgress"></div>
+          </div>
+
+          <div class="timeline-grid">
+            <div class="timeline-step reveal-step">
+              <div class="step-medallion"><span>01</span></div>
+              <h3 data-i18n="step1Title">01 — Share Your Footage</h3>
+              <p data-i18n="step1Desc">
+                Send raw clips, proxies, or organized event folders securely via Google Drive,
+                Dropbox, Frame.io, or WeTransfer.
+              </p>
+            </div>
+
+            <div class="timeline-step reveal-step">
+              <div class="step-medallion"><span>02</span></div>
+              <h3 data-i18n="step2Title">02 — Story &amp; Music Selection</h3>
+              <p data-i18n="step2Desc">
+                Share your studio’s signature aesthetic, song preferences, and key moments—or let me
+                curate emotional tracks to fit the celebration.
+              </p>
+            </div>
+
+            <div class="timeline-step reveal-step">
+              <div class="step-medallion"><span>03</span></div>
+              <h3 data-i18n="step3Title">03 — Cinematic Editing</h3>
+              <p data-i18n="step3Desc">
+                Careful culling, narrative pacing, multi-cam syncing, dialogue cleanup, warm colour
+                grading, and structured review rounds.
+              </p>
+            </div>
+
+            <div class="timeline-step reveal-step">
+              <div class="step-medallion"><span>04</span></div>
+              <h3 data-i18n="step4Title">04 — Final Delivery</h3>
+              <p data-i18n="step4Desc">
+                Receive watermark-free 4K and vertical masters ready for your couple reveal, studio
+                archive, and Instagram showcase.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="section section-maroon textile-surface" id="testimonials">
+      <div class="container">
+        <div class="section-header section-header-center reveal-up">
+          <p class="eyebrow eyebrow-gold" data-i18n="testEyebrow">
+            Kind Words (Editable Placeholders)
+          </p>
+          <h2 data-i18n-html="testTitle">Notes from <em>Couples &amp; Studios</em></h2>
+          <p class="section-note" data-i18n="testNote">
+            Replace these editable placeholders with genuine feedback once your featured wedding
+            clients and partner studios share their reviews.
+          </p>
+        </div>
+
+        <div class="testimonials-grid">
+          <blockquote class="testimonial-card reveal-card">
+            <span class="quote-mark" aria-hidden="true">&ldquo;</span>
+            <p class="testimonial-role" data-i18n="test1Role">Couple Testimonial Placeholder</p>
+            <p class="testimonial-text" data-i18n="test1Text">
+              [Editable placeholder: Add a real couple’s reaction to watching their wedding highlight
+              film or hearing their vows woven together.]
+            </p>
+            <footer>
+              <strong data-i18n="test1Name">[Couple Names — e.g. Couple Client]</strong>
+              <span data-i18n="test1City">[Wedding City / Destination]</span>
+            </footer>
+          </blockquote>
+
+          <blockquote class="testimonial-card reveal-card">
+            <span class="quote-mark" aria-hidden="true">&ldquo;</span>
+            <p class="testimonial-role" data-i18n="test2Role">Photographer Testimonial Placeholder</p>
+            <p class="testimonial-text" data-i18n="test2Text">
+              [Editable placeholder: Add a wedding photographer’s note on how your reels or
+              teasers matched their visual aesthetic and helped their delivery timeline.]
+            </p>
+            <footer>
+              <strong data-i18n="test2Name">[Photographer Name]</strong>
+              <span data-i18n="test2City">[Photography Brand / Location]</span>
+            </footer>
+          </blockquote>
+
+          <blockquote class="testimonial-card reveal-card">
+            <span class="quote-mark" aria-hidden="true">&ldquo;</span>
+            <p class="testimonial-role" data-i18n="test3Role">Wedding Studio Testimonial Placeholder</p>
+            <p class="testimonial-text" data-i18n="test3Text">
+              [Editable placeholder: Add a wedding filmmaking studio’s review covering your
+              multi-cam sync, colour consistency, and remote reliability.]
+            </p>
+            <footer>
+              <strong data-i18n="test3Name">[Wedding Studio Name]</strong>
+              <span data-i18n="test3City">[India / International Partner Studio]</span>
+            </footer>
+          </blockquote>
+        </div>
+      </div>
+    </section>
+
+    <!-- Direct Contact / Book Your Edit -->
+    <section class="section" id="contact">
+      <div class="container">
+        <div class="contact-solo-card reveal-up">
+          <svg class="corner-ornament corner-tl" viewBox="0 0 80 80" aria-hidden="true">
+            <use href="#ornament-corner" />
+          </svg>
+          <svg class="corner-ornament corner-tr" viewBox="0 0 80 80" aria-hidden="true">
+            <use href="#ornament-corner" />
+          </svg>
+          <svg class="corner-ornament corner-bl" viewBox="0 0 80 80" aria-hidden="true">
+            <use href="#ornament-corner" />
+          </svg>
+          <svg class="corner-ornament corner-br" viewBox="0 0 80 80" aria-hidden="true">
+            <use href="#ornament-corner" />
+          </svg>
+
+          <p class="eyebrow" data-i18n="contactEyebrow">Begin the Conversation</p>
+          <h2 data-i18n-html="contactTitle">Book Your <em>Edit</em></h2>
+          <p class="contact-lead" data-i18n="contactLead">
+            Reach out directly via WhatsApp, email, or Instagram to discuss your wedding film, reel,
+            or studio collaboration.
+          </p>
+
+          <div class="ornament-divider" aria-hidden="true">
+            <span class="line"></span>
+            <svg class="lotus-icon" viewBox="0 0 100 56"><use href="#ornament-lotus" /></svg>
+            <span class="line"></span>
+          </div>
+
+          <div class="contact-actions-stack">
+            <a
+              href="https://wa.me/910000000000?text=Hi%20Moments%27%20Studio%2C%20I%20would%20like%20to%20enquire%20about%20wedding%20video%20editing."
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn-whatsapp magnetic-btn gold-ripple"
+              data-magnetic
+              data-whatsapp-link
+            >
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path
+                  d="M20.5 11.8a8.5 8.5 0 0 1-12.5 7.5L3.5 20.5l1.3-4.3A8.5 8.5 0 1 1 20.5 11.8Z"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.7"
+                  stroke-linejoin="round"
+                />
+              </svg>
+              <span data-i18n="whatsappBtn">Message on WhatsApp</span>
+            </a>
+
+            <div class="contact-meta-cards">
+              <div class="meta-card">
+                <span data-i18n="lblWhatsappMeta">WhatsApp</span>
+                <a href="https://wa.me/910000000000" target="_blank" rel="noopener noreferrer" data-whatsapp-display>
+                  +91 00000 00000
+                </a>
+              </div>
+              <div class="meta-card">
+                <span data-i18n="lblEmailMeta">Email</span>
+                <a href="mailto:hello@momentsstudio.in" data-studio-email>
+                  hello@momentsstudio.in
+                </a>
+              </div>
+              <div class="meta-card">
+                <span data-i18n="lblInstaMeta">Instagram</span>
+                <a href="https://instagram.com/" target="_blank" rel="noopener noreferrer" data-studio-instagram>
+                  @momentsstudio.weddings
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Luxury Footer -->
+  <footer class="site-footer section-burgundy">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <img
+          src="assets/moments-logo.svg?v=20261217"
+          alt="Moments' Studio Logo"
+          class="brand-logo-svg footer-logo-svg"
+        />
+        <div>
+          <strong data-studio-name>Moments' Studio</strong>
+          <p data-i18n="footerTagline">Indian Wedding Film &amp; Reel Editing Atelier</p>
+        </div>
+      </div>
+      <div class="footer-links">
+        <a href="#work" data-i18n="navFilms">Films</a>
+        <a href="#services" data-i18n="navServices">Services</a>
+        <a href="#process" data-i18n="navProcess">Process</a>
+        <a href="#contact" data-i18n="navBook">Book an Edit</a>
+      </div>
+      <p class="footer-copy">
+        &copy; <span id="year"></span> <span data-studio-name>Moments' Studio</span>.
+        <span data-i18n="footerCopySuffix">Crafted for timeless wedding stories.</span>
+      </p>
+    </div>
+  </footer>
+
+  <!-- Full-Screen Cinematic Video Theatre Modal -->
+  <div class="cinema-modal" id="videoModal" hidden aria-hidden="true">
+    <div class="cinema-modal-backdrop" id="modalBackdrop"></div>
+    <div
+      class="cinema-modal-content"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="modalTitle"
+    >
+      <div class="cinema-modal-header">
+        <div class="cinema-modal-info">
+          <span class="pill-royal" id="modalCategory">Wedding Film</span>
+          <h3 id="modalTitle">Film Title</h3>
+          <p id="modalSub">Location &bull; Duration</p>
+        </div>
+        <button
+          type="button"
+          class="cinema-modal-close gold-ripple"
+          id="modalClose"
+          aria-label="Close full-screen video player"
+        >
+          <span data-i18n="modalClose">Close</span>
+          <span class="close-x" aria-hidden="true">&times;</span>
+        </button>
+      </div>
+
+      <div class="cinema-stage" id="modalPlayer"></div>
+
+      <div class="cinema-modal-footer">
+        <p id="modalDesc"></p>
+        <a href="#contact" class="btn btn-gold magnetic-btn" id="modalBookBtn" data-magnetic>
+          <span data-i18n="modalBookSimilar">Book a Similar Film</span>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Lightweight Zero-Dependency Config, Translations & Interactions -->
+  <script src="films-config.js?v=20261217" defer></script>
+  <script src="i18n.js?v=20261217" defer></script>
+  <script src="script.js?v=20261217" defer></script>
+</body>
+</html>

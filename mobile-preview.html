@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Phone Preview — Moments' Studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Manrope:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: radial-gradient(circle at 20% 15%, #541523 0%, #24090f 65%, #160509 100%);
+      color: #fbf7f0;
+      font-family: "Manrope", -apple-system, BlinkMacSystemFont, sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 1.4rem 1rem 2.2rem;
+      gap: 1.25rem;
+    }
+
+    .toolbar {
+      width: min(960px, 100%);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+      background: rgba(251, 247, 240, 0.06);
+      border: 1px solid rgba(201, 163, 98, 0.42);
+      border-radius: 16px;
+      padding: 0.9rem 1.2rem;
+    }
+
+    .toolbar-title h1 {
+      margin: 0;
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: 1.55rem;
+      font-weight: 600;
+      color: #fbf7f0;
+    }
+
+    .toolbar-title h1 em {
+      color: #c9a362;
+      font-style: italic;
+    }
+
+    .toolbar-title p {
+      margin: 0.15rem 0 0;
+      font-size: 0.8rem;
+      color: rgba(251, 247, 240, 0.74);
+    }
+
+    .device-controls {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .size-btn,
+    .desktop-link {
+      border: 1px solid rgba(201, 163, 98, 0.55);
+      background: rgba(33, 27, 25, 0.65);
+      color: #fbf7f0;
+      padding: 0.46rem 0.9rem;
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .size-btn.active {
+      background: #c9a362;
+      color: #211b19;
+      border-color: #c9a362;
+    }
+
+    .desktop-link:hover,
+    .size-btn:hover:not(.active) {
+      background: #751d2f;
+    }
+
+    .phone-stage {
+      display: flex;
+      justify-content: center;
+      width: 100%;
+    }
+
+    .phone-bezel {
+      position: relative;
+      background: #140c0d;
+      padding: 14px 12px 16px;
+      border-radius: 44px;
+      border: 2px solid #c9a362;
+      box-shadow:
+        0 30px 70px rgba(0, 0, 0, 0.62),
+        inset 0 0 0 2px rgba(251, 247, 240, 0.14);
+      transition: width 0.3s ease;
+    }
+
+    .phone-notch {
+      width: 112px;
+      height: 22px;
+      background: #0d0607;
+      border-radius: 999px;
+      margin: 0 auto 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .phone-speaker {
+      width: 42px;
+      height: 4px;
+      border-radius: 999px;
+      background: rgba(201, 163, 98, 0.45);
+    }
+
+    .phone-cam {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: rgba(201, 163, 98, 0.65);
+    }
+
+    .phone-screen {
+      border-radius: 30px;
+      overflow: hidden;
+      background: #fbf7f0;
+      border: 1px solid rgba(201, 163, 98, 0.35);
+    }
+
+    iframe {
+      display: block;
+      width: 100%;
+      height: 760px;
+      border: 0;
+      background: #fbf7f0;
+    }
+  </style>
+</head>
+<body>
+  <div class="toolbar">
+    <div class="toolbar-title">
+      <h1>Mobile <em>Phone Preview</em></h1>
+      <p>Scroll, tap the <strong>i</strong> language switcher, test the hamburger menu, and drag the colour grade slider inside the phone.</p>
+    </div>
+    <div class="device-controls">
+      <button type="button" class="size-btn" data-width="375">375px Compact</button>
+      <button type="button" class="size-btn active" data-width="390">390px iPhone</button>
+      <button type="button" class="size-btn" data-width="430">430px Large</button>
+      <a href="index.html" class="desktop-link">Open Full Desktop View</a>
+    </div>
+  </div>
+
+  <div class="phone-stage">
+    <div class="phone-bezel" id="phoneBezel" style="width: 414px">
+      <div class="phone-notch" aria-hidden="true">
+        <span class="phone-speaker"></span>
+        <span class="phone-cam"></span>
+      </div>
+      <div class="phone-screen">
+        <iframe src="index.html" title="Mobile Phone Preview of Wedding Portfolio"></iframe>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const bezel = document.getElementById("phoneBezel");
+    const buttons = document.querySelectorAll(".size-btn");
+
+    buttons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const viewportWidth = parseInt(btn.dataset.width, 10);
+        bezel.style.width = `${viewportWidth + 24}px`;
+        buttons.forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+      });
+    });
+  </script>
+</body>
+</html>
