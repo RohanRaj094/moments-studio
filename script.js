@@ -45,17 +45,17 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
+  if (studio.phoneNumber || studio.phoneDisplay) {
+    document.querySelectorAll("[data-phone-display]").forEach((el) => {
+      if (studio.phoneNumber) el.href = `tel:${studio.phoneNumber}`;
+      if (studio.phoneDisplay) el.textContent = studio.phoneDisplay;
+    });
+  }
+
   if (studio.email) {
     document.querySelectorAll("[data-studio-email]").forEach((el) => {
       el.href = `mailto:${studio.email}`;
       el.textContent = studio.email;
-    });
-  }
-
-  if (studio.instagramUrl || studio.instagramHandle) {
-    document.querySelectorAll("[data-studio-instagram]").forEach((el) => {
-      if (studio.instagramUrl) el.href = studio.instagramUrl;
-      if (studio.instagramHandle) el.textContent = studio.instagramHandle;
     });
   }
 

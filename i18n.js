@@ -209,11 +209,11 @@ window.PORTFOLIO_I18N = {
     contactEyebrow: "Begin the Conversation",
     contactTitle: "Book Your <em>Edit</em>",
     contactLead:
-      "Reach out directly via WhatsApp, email, or Instagram to discuss your wedding film, reel, or studio collaboration.",
+      "Reach out directly via Phone, WhatsApp, or email to discuss your wedding film, reel, or studio collaboration.",
     whatsappBtn: "Message on WhatsApp",
+    lblPhoneMeta: "Phone",
     lblWhatsappMeta: "WhatsApp",
     lblEmailMeta: "Email",
-    lblInstaMeta: "Instagram",
 
     formEyebrow: "Project Enquiry Card",
     lblName: "Name",
@@ -442,11 +442,11 @@ window.PORTFOLIO_I18N = {
     contactEyebrow: "बातचीत शुरू करें",
     contactTitle: "अपना एडिट <em>बुक करें</em>",
     contactLead:
-      "अपनी वेडिंग फ़िल्म, रील या स्टूडियो कोलैबोरेशन के लिए सीधे WhatsApp, ईमेल या इंस्टाग्राम पर संपर्क करें।",
+      "अपनी वेडिंग फ़िल्म, रील या स्टूडियो कोलैबोरेशन के लिए सीधे फ़ोन, WhatsApp या ईमेल पर संपर्क करें।",
     whatsappBtn: "WhatsApp पर मैसेज करें",
+    lblPhoneMeta: "फ़ोन",
     lblWhatsappMeta: "व्हाट्सऐप",
     lblEmailMeta: "ईमेल",
-    lblInstaMeta: "इंस्टाग्राम",
 
     formEyebrow: "प्रोजेक्ट इन्क्वायरी कार्ड",
     lblName: "नाम",
@@ -675,11 +675,11 @@ window.PORTFOLIO_I18N = {
     contactEyebrow: "Baat Shuru Karein",
     contactTitle: "Book Your <em>Edit</em>",
     contactLead:
-      "Apni wedding film, reel ya studio collaboration ke liye seedha WhatsApp, email ya Instagram par contact karein.",
+      "Apni wedding film, reel ya studio collaboration ke liye seedha Phone, WhatsApp ya email par contact karein.",
     whatsappBtn: "WhatsApp Par Message Karein",
+    lblPhoneMeta: "Phone",
     lblWhatsappMeta: "WhatsApp",
     lblEmailMeta: "Email",
-    lblInstaMeta: "Instagram",
 
     formEyebrow: "Project Enquiry Card",
     lblName: "Naam / Studio Name",

@@ -3,10 +3,9 @@
  *  EASY PORTFOLIO & VIDEO REPLACEMENT CONFIG
  * ============================================================================
  *  Edit ONLY this file to update:
- *   1. Your Studio Name, WhatsApp number, Email & Instagram
+ *   1. Your Studio Name, Phone/WhatsApp number & Email
  *   2. Your Hero Showreel video link
  *   3. Your 3 Featured Wedding Films (YouTube, Vimeo, Google Drive, or MP4)
- *   4. Optional Formspree / Web3Forms endpoint for live email submissions
  * ============================================================================
  */
 
@@ -15,17 +14,11 @@ window.PORTFOLIO_CONFIG = {
     monogram: "M'S",
     name: "Moments' Studio",
     tagline: "Luxury Indian Wedding Film & Reel Editing",
-    whatsappNumber: "910000000000", // Country code + number, digits only (no + or spaces)
-    whatsappDisplay: "+91 00000 00000",
-    email: "hello@momentsstudio.in",
-    instagramHandle: "@momentsstudio.weddings",
-    instagramUrl: "https://instagram.com/",
-    /**
-     * Optional Formspree or Web3Forms endpoint for live form submissions:
-     * Example: "https://formspree.io/f/yourFormId"
-     * Leave empty ("") to open a pre-filled WhatsApp / Email inquiry when submitted.
-     */
-    formEndpoint: ""
+    phoneNumber: "+917634827734",
+    phoneDisplay: "+91 76348 27734",
+    whatsappNumber: "917634827734", // Country code + number, digits only (no + or spaces)
+    whatsappDisplay: "+91 76348 27734",
+    email: "hello@momentsstudio.in"
   },
 
   heroShowreel: {
