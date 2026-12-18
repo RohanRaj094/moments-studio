@@ -29,7 +29,7 @@ window.PORTFOLIO_CONFIG = {
     thumbnail: "assets/hero-film-frame.jpg",
     description:
       "A curated montage of emotional vows, royal celebrations, marigold-lit rituals, and intimate Sangeet moments—crafted with bespoke sound design and warm 35mm colour grading.",
-    videoUrl: "https://youtube.com/shorts/h4X8vaP4uvU?feature=share"
+    videoUrl: "assets/videos/hero-showreel.mp4"
   },
 
   /**

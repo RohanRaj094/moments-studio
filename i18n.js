@@ -240,7 +240,6 @@ window.PORTFOLIO_I18N = {
     footerTagline: "Indian Wedding Film & Reel Editing Atelier",
     footerCopySuffix: "Crafted for timeless wedding stories.",
     modalClose: "Close",
-    modalWatchExternal: "Open Video ↗",
     modalBookSimilar: "Book a Similar Film"
   },
 
@@ -480,7 +479,6 @@ window.PORTFOLIO_I18N = {
     footerTagline: "भारतीय वेडिंग फ़िल्म और रील एडिटिंग स्टूडियो",
     footerCopySuffix: "हर शादी की अमर कहानी के लिए।",
     modalClose: "बंद करें",
-    modalWatchExternal: "वीडियो खोलें ↗",
     modalBookSimilar: "ऐसी ही फ़िल्म बुक करें"
   },
 
@@ -720,7 +718,6 @@ window.PORTFOLIO_I18N = {
     footerTagline: "Indian Wedding Film & Reel Editing Atelier",
     footerCopySuffix: "Har shaadi ki timeless story ke liye.",
     modalClose: "Band Karein",
-    modalWatchExternal: "Video Kholein ↗",
     modalBookSimilar: "Aisi Film Book Karein"
   }
 };
