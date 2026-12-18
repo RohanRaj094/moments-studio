@@ -33,7 +33,7 @@ window.PORTFOLIO_I18N = {
     workEyebrow: "The Screening Room",
     workTitle: "Featured Wedding <em>Films</em>",
     workNote:
-      "Select any film below to enter the full-screen theatre experience—crafted across invitation shoots, wedding highlights, pre-wedding cinema, and Haldi reels.",
+      "Click any film below to watch directly on the page alongside its story details—crafted across invitation shoots, wedding highlights, pre-wedding cinema, and Haldi reels.",
 
     film0Cat: "Wedding Invitation Shoot",
     film0Loc: "Royal Card & Ritual Reveal",
@@ -272,7 +272,7 @@ window.PORTFOLIO_I18N = {
     workEyebrow: "स्क्रीनिंग रूम",
     workTitle: "चुनिंदा वेडिंग <em>फ़िल्में</em>",
     workNote:
-      "फुल-स्क्रीन थिएटर अनुभव के लिए नीचे किसी भी फ़िल्म पर क्लिक करें—इन्विटेशन शूट, वेडिंग हाइलाइट्स, प्री-वेडिंग और हल्दी रील्स।",
+      "यहीं पेज पर किसी भी फ़िल्म पर क्लिक करके सीधे देखें—इन्विटेशन शूट, वेडिंग हाइलाइट्स, प्री-वेडिंग और हल्दी रील्स।",
 
     film0Cat: "वेडिंग इन्विटेशन शूट",
     film0Loc: "रॉयल कार्ड और रस्म झलक",
@@ -511,7 +511,7 @@ window.PORTFOLIO_I18N = {
     workEyebrow: "The Screening Room",
     workTitle: "Featured Wedding <em>Films</em>",
     workNote:
-      "Full-screen theatre view ke liye neeche kisi bhi film par click karein—invitation shoot, wedding highlight, pre-wedding aur Haldi reels.",
+      "Kisi bhi film par click karke yahin page par seedha dekhein—invitation shoot, wedding highlight, pre-wedding aur Haldi reels.",
 
     film0Cat: "Wedding Invitation Shoot",
     film0Loc: "Royal Card & Ritual Reveal",

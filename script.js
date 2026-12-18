@@ -320,8 +320,14 @@ document.addEventListener("DOMContentLoaded", () => {
     document.addEventListener(
       "mouseover",
       (event) => {
+        if (event.target.closest(".inline-player-wrap")) {
+          customCursor.classList.remove("is-film", "is-hovering", "is-visible");
+          return;
+        }
+        customCursor.classList.add("is-visible");
+
         const filmTarget = event.target.closest('[data-cursor="film"]');
-        if (filmTarget) {
+        if (filmTarget && filmTarget.dataset.playing !== "true") {
           customCursor.classList.remove("is-hovering");
           customCursor.classList.add("is-film");
           return;
@@ -369,6 +375,10 @@ document.addEventListener("DOMContentLoaded", () => {
       card.addEventListener(
         "mousemove",
         (event) => {
+          if (card.dataset.playing === "true") {
+            card.style.transform = "";
+            return;
+          }
           if (!rect) rect = card.getBoundingClientRect();
           const x = (event.clientX - rect.left) / rect.width - 0.5;
           const y = (event.clientY - rect.top) / rect.height - 0.5;
@@ -494,18 +504,8 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   /* ------------------------------------------------------------------------
-     6. FULL-SCREEN CINEMATIC VIDEO THEATRE MODAL
+     6. INLINE ON-PAGE VIDEO PLAYBACK (NO OVERLAY POPUP)
      ------------------------------------------------------------------------ */
-  const videoModal = document.getElementById("videoModal");
-  const modalBackdrop = document.getElementById("modalBackdrop");
-  const modalClose = document.getElementById("modalClose");
-  const modalTitle = document.getElementById("modalTitle");
-  const modalCategory = document.getElementById("modalCategory");
-  const modalSub = document.getElementById("modalSub");
-  const modalDesc = document.getElementById("modalDesc");
-  const modalPlayer = document.getElementById("modalPlayer");
-  const modalBookBtn = document.getElementById("modalBookBtn");
-
   const toEmbedUrl = (rawUrl) => {
     const url = (rawUrl || "").trim();
     if (!url) return { type: "empty" };
@@ -531,116 +531,95 @@ document.addEventListener("DOMContentLoaded", () => {
     return { type: "iframe", src: url };
   };
 
-  let activeFilmCategoryForBooking = "";
+  const stopInlinePlayer = (wrap) => {
+    if (!wrap) return;
+    const container = wrap.parentElement;
+    const outerCard = container ? container.closest("[data-cursor='film']") : null;
+    const videoEl = wrap.querySelector("video");
+    if (videoEl) {
+      videoEl.pause();
+      videoEl.removeAttribute("src");
+    }
+    wrap.remove();
+    if (container) container.classList.remove("is-playing");
+    if (outerCard) {
+      outerCard.dataset.playing = "false";
+    }
+  };
 
-  const openFilmModal = (filmData) => {
-    if (!videoModal) return;
+  const stopAllInlinePlayers = () => {
+    document.querySelectorAll(".inline-player-wrap").forEach(stopInlinePlayer);
+  };
 
-    const dict = i18nDict[activeLanguage] || i18nDict.en || {};
-    const filmIdx = featuredFilms.indexOf(filmData);
-
-    const resolvedCat =
-      filmIdx >= 0 && dict[`film${filmIdx}Cat`]
-        ? dict[`film${filmIdx}Cat`]
-        : filmData === heroShowreel && dict.heroReelCat
-        ? dict.heroReelCat
-        : filmData.category || "Wedding Film";
-
-    const resolvedTitle =
-      filmIdx >= 0 && dict[`film${filmIdx}Title`]
-        ? dict[`film${filmIdx}Title`]
-        : filmData === heroShowreel && dict.heroReelTitle
-        ? dict.heroReelTitle
-        : filmData.coupleTitle || filmData.title || "Wedding Film";
-
-    const resolvedLoc =
-      filmIdx >= 0 && dict[`film${filmIdx}Loc`]
-        ? dict[`film${filmIdx}Loc`]
-        : filmData === heroShowreel && dict.heroReelLoc
-        ? dict.heroReelLoc
-        : filmData.location || "";
-
-    const resolvedDesc =
-      filmIdx >= 0 && dict[`film${filmIdx}Desc`]
-        ? dict[`film${filmIdx}Desc`]
-        : filmData.description || "";
-
-    modalCategory.textContent = resolvedCat;
-    modalTitle.textContent = resolvedTitle;
-    modalSub.textContent = [resolvedLoc, filmData.duration].filter(Boolean).join(" • ");
-    modalDesc.textContent = resolvedDesc;
-    activeFilmCategoryForBooking = filmData.category || "";
-
+  const playInlineVideo = (container, filmData, outerCard) => {
+    if (!container || !filmData) return;
     const parsed = toEmbedUrl(filmData.videoUrl);
-    if (parsed.type === "empty") {
-      modalPlayer.innerHTML = `
-        <div class="cinema-placeholder">
-          ${filmData.thumbnail ? `<img src="${filmData.thumbnail}" alt="" />` : ""}
-          <div class="cinema-placeholder-box">
-            <h4>Ready for Your Wedding Film</h4>
-            <p>
-              Open <code>films-config.js</code> and paste your YouTube, Vimeo, Google Drive, or
-              <code>.mp4</code> link into <code>videoUrl</code> for <strong>${
-                filmData.coupleTitle || filmData.title
-              }</strong> to stream it here in full screen.
-            </p>
-          </div>
-        </div>
-      `;
-    } else if (parsed.type === "video") {
-      modalPlayer.innerHTML = `<video src="${parsed.src}" controls autoplay playsinline preload="metadata"></video>`;
+    if (parsed.type === "empty") return;
+
+    stopAllInlinePlayers();
+
+    const wrap = document.createElement("div");
+    wrap.className = "inline-player-wrap";
+
+    if (parsed.type === "video") {
+      const video = document.createElement("video");
+      video.src = parsed.src;
+      video.controls = true;
+      video.autoplay = true;
+      video.playsInline = true;
+      video.preload = "metadata";
+      video.addEventListener("ended", () => stopInlinePlayer(wrap));
+      wrap.appendChild(video);
     } else {
-      modalPlayer.innerHTML = `<iframe src="${parsed.src}" title="${
-        filmData.coupleTitle || filmData.title
-      }" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>`;
+      const iframe = document.createElement("iframe");
+      iframe.src = parsed.src;
+      iframe.title = filmData.coupleTitle || filmData.title || "Wedding Video";
+      iframe.allow = "autoplay; fullscreen; picture-in-picture";
+      iframe.allowFullscreen = true;
+      wrap.appendChild(iframe);
     }
 
-    videoModal.hidden = false;
-    videoModal.setAttribute("aria-hidden", "false");
-    document.body.style.overflow = "hidden";
+    const closeBtn = document.createElement("button");
+    closeBtn.type = "button";
+    closeBtn.className = "inline-close-btn";
+    closeBtn.setAttribute("aria-label", "Stop video");
+    closeBtn.innerHTML = "&times;";
+    closeBtn.addEventListener("click", (event) => {
+      event.stopPropagation();
+      stopInlinePlayer(wrap);
+    });
+    wrap.appendChild(closeBtn);
+
+    wrap.addEventListener("click", (event) => event.stopPropagation());
+
+    container.classList.add("is-playing");
+    container.appendChild(wrap);
+    if (outerCard) {
+      outerCard.dataset.playing = "true";
+      outerCard.style.transform = "";
+    }
+    if (customCursor) customCursor.classList.remove("is-film");
   };
 
-  const closeFilmModal = () => {
-    if (!videoModal) return;
-    videoModal.hidden = true;
-    videoModal.setAttribute("aria-hidden", "true");
-    modalPlayer.innerHTML = "";
-    document.body.style.overflow = "";
-  };
-
-  const heroShowreelBtn = document.getElementById("heroShowreelBtn");
   const heroFrame = document.querySelector(".royal-cinema-frame");
-  if (heroShowreelBtn) {
-    heroShowreelBtn.addEventListener("click", () => openFilmModal(heroShowreel));
-  }
-  if (heroFrame) {
-    heroFrame.addEventListener("click", (event) => {
-      if (!event.target.closest("button")) openFilmModal(heroShowreel);
+  const heroCinemaInner = heroFrame ? heroFrame.querySelector(".cinema-inner") : null;
+  if (heroFrame && heroCinemaInner) {
+    heroFrame.addEventListener("click", () => {
+      if (heroCinemaInner.classList.contains("is-playing")) return;
+      playInlineVideo(heroCinemaInner, heroShowreel, heroFrame);
     });
   }
 
   document.querySelectorAll(".film-card").forEach((card) => {
     const idx = parseInt(card.dataset.filmIndex || "0", 10);
-    card.addEventListener("click", () => {
+    const mediaBox = card.querySelector(".film-media");
+    if (!mediaBox) return;
+
+    mediaBox.addEventListener("click", (event) => {
+      if (event.target.closest(".inline-player-wrap")) return;
       const film = featuredFilms[idx];
-      if (film) openFilmModal(film);
+      if (film) playInlineVideo(mediaBox, film, card);
     });
-  });
-
-  if (modalClose) modalClose.addEventListener("click", closeFilmModal);
-  if (modalBackdrop) modalBackdrop.addEventListener("click", closeFilmModal);
-
-  if (modalBookBtn) {
-    modalBookBtn.addEventListener("click", () => {
-      closeFilmModal();
-      if (activeFilmCategoryForBooking) {
-        setWhatsAppPrefill(activeFilmCategoryForBooking);
-      }
-    });
-  }
-
-  document.addEventListener("keydown", (event) => {
-    if (event.key === "Escape" && videoModal && !videoModal.hidden) closeFilmModal();
   });
 
   /* ------------------------------------------------------------------------
