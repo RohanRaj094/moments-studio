@@ -27,31 +27,37 @@ window.PORTFOLIO_I18N = {
     heroStat3Kicker: "Studios & Couples",
     heroStat3Val: "India & Destination Worldwide",
     heroReelCat: "Signature Showreel",
-    heroReelLoc: "Udaipur • Jaipur • Destination Weddings",
+    heroReelLoc: "Highlight Films • Invitation Shoots • Reels",
     heroReelTitle: "Royal Indian Wedding Showreel",
 
     workEyebrow: "The Screening Room",
-    workTitle: "Three Featured Wedding <em>Films</em>",
+    workTitle: "Featured Wedding <em>Films</em>",
     workNote:
-      "Select any film below to enter the full-screen theatre experience. Easily swap in your own three wedding videos anytime in <code>films-config.js</code>.",
+      "Select any film below to enter the full-screen theatre experience—crafted across invitation shoots, wedding highlights, pre-wedding cinema, and Haldi reels.",
 
-    film0Cat: "Wedding Highlight Film",
-    film0Loc: "Udaipur, Rajasthan",
-    film0Title: "Aarav & Meera — Lake Palace Vows",
+    film0Cat: "Wedding Invitation Shoot",
+    film0Loc: "Royal Card & Ritual Reveal",
+    film0Title: "Bespoke Wedding Invitation Shoot",
     film0Desc:
-      "An intimate dusk wedding highlight weaving handwritten vows, lakeside pheras, ambient temple bells, and warm candlelight cinematography.",
+      "A refined royal wedding invitation shoot highlighting handcrafted stationery textures, elegant motion reveals, and warm editorial tones.",
 
-    film1Cat: "Cinematic Wedding Film",
-    film1Loc: "Jaipur, Rajasthan",
-    film1Title: "Vikramaditya & Ananya — Heritage Courtyard",
+    film1Cat: "Wedding Highlight Film",
+    film1Loc: "Storytelling • Vows & Celebrations",
+    film1Title: "Cinematic Wedding Highlight Film",
     film1Desc:
-      "A royal multi-day wedding feature balancing sweeping architectural frames, family speeches, and crisp multi-cam ceremony sync.",
+      "An emotional wedding highlight weaving candid family laughter, sacred rituals, and heartfelt celebration moments into a cohesive story.",
 
-    film2Cat: "Wedding Instagram Reels",
-    film2Loc: "Jodhpur & Goa",
-    film2Title: "Rhea & Kabir — Sangeet & Bridal Entry",
+    film2Cat: "Pre-Wedding Film",
+    film2Loc: "Couple Story & Golden Hour",
+    film2Title: "Romantic Pre-Wedding Cinema",
     film2Desc:
-      "A beat-synced vertical wedding reel crafted for high retention—blending smooth speed ramps, lehenga twirls, and gold-toned highlights.",
+      "An intimate pre-wedding edit capturing natural couple chemistry, gentle slow-motion framing, and soulful music pacing.",
+
+    film3Cat: "Haldi Wedding Reel",
+    film3Loc: "Vibrant Haldi Moments",
+    film3Title: "Joyful Haldi Celebration Reel",
+    film3Desc:
+      "A bright, energetic short-form Haldi reel filled with floral showers, candid smiles, and beat-synced festive transitions.",
 
     servicesEyebrow: "Bespoke Post-Production",
     servicesTitle: "Wedding Editing <em>Services</em>",
@@ -234,6 +240,7 @@ window.PORTFOLIO_I18N = {
     footerTagline: "Indian Wedding Film & Reel Editing Atelier",
     footerCopySuffix: "Crafted for timeless wedding stories.",
     modalClose: "Close",
+    modalWatchExternal: "Open Video ↗",
     modalBookSimilar: "Book a Similar Film"
   },
 
@@ -260,31 +267,37 @@ window.PORTFOLIO_I18N = {
     heroStat3Kicker: "स्टूडियो और कपल्स",
     heroStat3Val: "भारत और इंटरनेशनल डेस्टिनेशन",
     heroReelCat: "सिग्नेचर शोरिल",
-    heroReelLoc: "उदयपुर • जयपुर • डेस्टिनेशन वेडिंग्स",
+    heroReelLoc: "हाइलाइट फ़िल्में • इन्विटेशन शूट • रील्स",
     heroReelTitle: "रॉयल इंडियन वेडिंग शोरिल",
 
     workEyebrow: "स्क्रीनिंग रूम",
-    workTitle: "तीन चुनिंदा वेडिंग <em>फ़िल्में</em>",
+    workTitle: "चुनिंदा वेडिंग <em>फ़िल्में</em>",
     workNote:
-      "फुल-स्क्रीन थिएटर अनुभव के लिए नीचे किसी भी फ़िल्म पर क्लिक करें। आप <code>films-config.js</code> में जाकर कभी भी अपने तीन वेडिंग वीडियो बदल सकते हैं।",
+      "फुल-स्क्रीन थिएटर अनुभव के लिए नीचे किसी भी फ़िल्म पर क्लिक करें—इन्विटेशन शूट, वेडिंग हाइलाइट्स, प्री-वेडिंग और हल्दी रील्स।",
 
-    film0Cat: "वेडिंग हाइलाइट फ़िल्म",
-    film0Loc: "उदयपुर, राजस्थान",
-    film0Title: "आरव और मीरा — लेक पैलेस वचन",
+    film0Cat: "वेडिंग इन्विटेशन शूट",
+    film0Loc: "रॉयल कार्ड और रस्म झलक",
+    film0Title: "वेडिंग इन्विटेशन कार्ड फ़िल्म",
     film0Desc:
-      "शाम की सुनहरी रोशनी में हाथ से लिखे वचनों, झील किनारे फेरों, मंदिर की घंटियों और भावनात्मक पलों की खूबसूरत वेडिंग हाइलाइट फ़िल्म।",
+      "शाही वेडिंग कार्ड की बारीकियों, सुंदर मोशन और सुनहरे एडिटोरियल टोन के साथ तैयार किया गया इन्विटेशन शूट।",
 
-    film1Cat: "सिनेमैटिक वेडिंग फ़िल्म",
-    film1Loc: "जयपुर, राजस्थान",
-    film1Title: "विक्रमादित्य और अनन्या — हेरिटेज कोटयार्ड",
+    film1Cat: "वेडिंग हाइलाइट फ़िल्म",
+    film1Loc: "स्टोरीटेलिंग • वचन और जश्न",
+    film1Title: "सिनेमैटिक वेडिंग हाइलाइट फ़िल्म",
     film1Desc:
-      "शाही महल के भव्य दृश्यों, परिवार के आशीर्वाद, शहनाई की मधुर धुन और मल्टी-कैमरा सिंक से सजी एक संपूर्ण वेडिंग फ़िल्म।",
+      "परिवार की हँसी, पवित्र रस्मों और शादी के यादगार पलों को एक खूबसूरत भावनात्मक कहानी में पिरोती वेडिंग हाइलाइट फ़िल्म।",
 
-    film2Cat: "वेडिंग इंस्टाग्राम रील्स",
-    film2Loc: "जोधपुर और गोवा",
-    film2Title: "रिया और कबीर — संगीत और ब्राइडल एंट्री",
+    film2Cat: "प्री-वेडिंग फ़िल्म",
+    film2Loc: "कपल स्टोरी और गोल्डन आवर",
+    film2Title: "रोमांटिक प्री-वेडिंग सिनेमा",
     film2Desc:
-      "बीट-सिंक स्पीड रैंप्स, लहंगे के खूबसूरत शॉट्स और सुनहरे रंगों के साथ हाई-इंगेजमेंट वर्टिकल वेडिंग इंस्टाग्राम रील।",
+      "कपल की स्वाभाविक केमिस्ट्री, स्लो-मोशन फ़्रेमिंग और मधुर संगीत के साथ सजी एक यादगार प्री-वेडिंग फ़िल्म।",
+
+    film3Cat: "हल्दी वेडिंग रील",
+    film3Loc: "खुशियों भरे हल्दी पल",
+    film3Title: "हल्दी सेलिब्रेशन रील",
+    film3Desc:
+      "फूलों की बारिश, मुस्कुराते चेहरों और बीट-सिंक ट्रांज़िशन से सजी एनर्जेटिक शॉर्ट हल्दी वेडिंग रील।",
 
     servicesEyebrow: "विशेष पोस्ट-प्रोडक्शन",
     servicesTitle: "वेडिंग एडिटिंग <em>सेवाएँ</em>",
@@ -467,6 +480,7 @@ window.PORTFOLIO_I18N = {
     footerTagline: "भारतीय वेडिंग फ़िल्म और रील एडिटिंग स्टूडियो",
     footerCopySuffix: "हर शादी की अमर कहानी के लिए।",
     modalClose: "बंद करें",
+    modalWatchExternal: "वीडियो खोलें ↗",
     modalBookSimilar: "ऐसी ही फ़िल्म बुक करें"
   },
 
@@ -493,31 +507,37 @@ window.PORTFOLIO_I18N = {
     heroStat3Kicker: "Studios & Couples",
     heroStat3Val: "India & Worldwide Clients",
     heroReelCat: "Signature Showreel",
-    heroReelLoc: "Udaipur • Jaipur • Destination Weddings",
+    heroReelLoc: "Highlight Films • Invitation Shoots • Reels",
     heroReelTitle: "Royal Indian Wedding Showreel",
 
     workEyebrow: "The Screening Room",
-    workTitle: "Teen Featured Wedding <em>Films</em>",
+    workTitle: "Featured Wedding <em>Films</em>",
     workNote:
-      "Full-screen theatre view ke liye neeche kisi bhi film par click karein. Aap <code>films-config.js</code> mein jaakar kabhi bhi apni 3 wedding videos easily replace kar sakte hain.",
+      "Full-screen theatre view ke liye neeche kisi bhi film par click karein—invitation shoot, wedding highlight, pre-wedding aur Haldi reels.",
 
-    film0Cat: "Wedding Highlight Film",
-    film0Loc: "Udaipur, Rajasthan",
-    film0Title: "Aarav & Meera — Lake Palace Vows",
+    film0Cat: "Wedding Invitation Shoot",
+    film0Loc: "Royal Card & Ritual Reveal",
+    film0Title: "Bespoke Wedding Invitation Shoot",
     film0Desc:
-      "Shaam ki golden light mein handwritten vows, lakeside pheras aur warm candlelight moments ko jodti ek emotional wedding highlight film.",
+      "Royal wedding invitation card ki detailing, smooth motion reveal aur warm editorial tone ke saath crafted invitation shoot.",
 
-    film1Cat: "Cinematic Wedding Film",
-    film1Loc: "Jaipur, Rajasthan",
-    film1Title: "Vikramaditya & Ananya — Heritage Courtyard",
+    film1Cat: "Wedding Highlight Film",
+    film1Loc: "Storytelling • Vows & Celebrations",
+    film1Title: "Cinematic Wedding Highlight Film",
     film1Desc:
-      "Royal heritage frames, family speeches, shehnai aur crisp multi-cam ceremony sync ke saath ek complete multi-day wedding film.",
+      "Family ki khushi, rituals aur wedding ke emotional moments ko ek khoobsurat story mein jodti wedding highlight film.",
 
-    film2Cat: "Wedding Instagram Reels",
-    film2Loc: "Jodhpur & Goa",
-    film2Title: "Rhea & Kabir — Sangeet & Bridal Entry",
+    film2Cat: "Pre-Wedding Film",
+    film2Loc: "Couple Story & Golden Hour",
+    film2Title: "Romantic Pre-Wedding Cinema",
     film2Desc:
-      "Beat-synced speed ramps, lehenga twirls aur champagne-gold tone ke saath high-retention vertical wedding Instagram reel.",
+      "Natural couple chemistry, slow-motion frames aur soulful music pacing ke saath bani romantic pre-wedding film.",
+
+    film3Cat: "Haldi Wedding Reel",
+    film3Loc: "Vibrant Haldi Moments",
+    film3Title: "Joyful Haldi Celebration Reel",
+    film3Desc:
+      "Phoolon ki holi, candid smiles aur beat-synced festive transitions se bhari energetic short Haldi wedding reel.",
 
     servicesEyebrow: "Bespoke Post-Production",
     servicesTitle: "Wedding Editing <em>Services</em>",
@@ -700,6 +720,7 @@ window.PORTFOLIO_I18N = {
     footerTagline: "Indian Wedding Film & Reel Editing Atelier",
     footerCopySuffix: "Har shaadi ki timeless story ke liye.",
     modalClose: "Band Karein",
+    modalWatchExternal: "Video Kholein ↗",
     modalBookSimilar: "Aisi Film Book Karein"
   }
 };

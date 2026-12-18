@@ -505,6 +505,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const modalDesc = document.getElementById("modalDesc");
   const modalPlayer = document.getElementById("modalPlayer");
   const modalBookBtn = document.getElementById("modalBookBtn");
+  const modalExternalBtn = document.getElementById("modalExternalBtn");
 
   const toEmbedUrl = (rawUrl) => {
     const url = (rawUrl || "").trim();
@@ -593,6 +594,13 @@ document.addEventListener("DOMContentLoaded", () => {
       modalPlayer.innerHTML = `<iframe src="${parsed.src}" title="${
         filmData.coupleTitle || filmData.title
       }" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>`;
+    }
+
+    if (modalExternalBtn) {
+      const rawUrl = (filmData.videoUrl || "").trim();
+      const isExternal = /^https?:\/\//i.test(rawUrl);
+      modalExternalBtn.hidden = !isExternal;
+      if (isExternal) modalExternalBtn.href = rawUrl;
     }
 
     videoModal.hidden = false;

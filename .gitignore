@@ -5,3 +5,10 @@ desktop.ini
 .idea/
 node_modules/
 *.log
+
+# Keep web-optimized videos in assets/videos/, ignore large raw originals in assets/
+assets/*.MOV
+assets/*.mov
+assets/*.MP4
+assets/0313 (2).mp4
+assets/WhatsApp*.mp4
