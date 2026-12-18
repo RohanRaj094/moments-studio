@@ -1281,7 +1281,7 @@ h2 em {
 
 .film-media {
   position: relative;
-  aspect-ratio: 16 / 11;
+  aspect-ratio: 16 / 9;
   overflow: hidden;
   background: var(--charcoal);
 }
@@ -1978,8 +1978,30 @@ body.has-custom-cursor .inline-player-wrap * {
   height: 100%;
   border: 0;
   display: block;
-  object-fit: contain;
+  object-fit: cover;
+  object-position: center;
   background: #14080c;
+}
+
+.cinema-inner .inline-player-wrap video {
+  object-position: center;
+}
+
+.royal-cinema-frame[data-playing="true"],
+.royal-cinema-frame[data-playing="true"]::after {
+  border-radius: 18px;
+}
+
+.royal-cinema-frame[data-playing="true"] .arch-crown,
+.royal-cinema-frame[data-playing="true"] .corner-ornament {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.cinema-inner.is-playing {
+  aspect-ratio: 16 / 9;
+  border-radius: 12px;
+  padding: 0;
 }
 
 .inline-close-btn {
@@ -2006,10 +2028,10 @@ body.has-custom-cursor .inline-player-wrap * {
 }
 
 .cinema-inner .inline-close-btn {
-  top: 16px;
-  left: 50%;
-  right: auto;
-  transform: translateX(-50%);
+  top: 10px;
+  right: 10px;
+  left: auto;
+  transform: none;
 }
 
 .cinema-inner.is-playing .cinema-top,

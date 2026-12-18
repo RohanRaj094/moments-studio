@@ -29,7 +29,7 @@ window.PORTFOLIO_CONFIG = {
     thumbnail: "assets/hero-film-frame.jpg",
     description:
       "A curated montage of emotional vows, royal celebrations, marigold-lit rituals, and intimate Sangeet moments—crafted with bespoke sound design and warm 35mm colour grading.",
-    videoUrl: "assets/videos/hero-showreel.mp4"
+    videoUrl: "assets/videos/hero-showreel.mp4?v=3"
   },
 
   /**
@@ -46,7 +46,7 @@ window.PORTFOLIO_CONFIG = {
       thumbnail: "assets/film-highlight.jpg",
       description:
         "A refined royal wedding invitation shoot highlighting handcrafted stationery textures, elegant motion reveals, and warm editorial tones.",
-      videoUrl: "assets/videos/invitation-shoot.mp4"
+      videoUrl: "assets/videos/invitation-shoot.mp4?v=3"
     },
     {
       id: "film-highlight",
@@ -57,7 +57,7 @@ window.PORTFOLIO_CONFIG = {
       thumbnail: "assets/film-cinematic.jpg",
       description:
         "An emotional wedding highlight weaving candid family laughter, sacred rituals, and heartfelt celebration moments into a cohesive story.",
-      videoUrl: "assets/videos/wedding-highlight.mp4"
+      videoUrl: "assets/videos/wedding-highlight.mp4?v=3"
     },
     {
       id: "film-prewedding",
@@ -68,7 +68,7 @@ window.PORTFOLIO_CONFIG = {
       thumbnail: "assets/hero-film-frame.jpg",
       description:
         "An intimate pre-wedding edit capturing natural couple chemistry, gentle slow-motion framing, and soulful music pacing.",
-      videoUrl: "assets/videos/prewedding-film.mp4"
+      videoUrl: "assets/videos/prewedding-film.mp4?v=3"
     },
     {
       id: "film-haldi",
@@ -79,7 +79,7 @@ window.PORTFOLIO_CONFIG = {
       thumbnail: "assets/film-reel.jpg",
       description:
         "A bright, energetic short-form Haldi reel filled with floral showers, candid smiles, and beat-synced festive transitions.",
-      videoUrl: "assets/videos/haldi-reel.mp4"
+      videoUrl: "assets/videos/haldi-reel.mp4?v=3"
     }
   ]
 };
