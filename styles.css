@@ -1235,6 +1235,7 @@ h2 em {
   place-items: center;
   z-index: 6;
   pointer-events: none;
+  transition: opacity 0.25s ease;
 }
 
 .wax-ring {
@@ -2278,7 +2279,7 @@ body.has-custom-cursor .inline-player-wrap * {
   height: 100%;
   border: 0;
   display: block;
-  object-fit: cover;
+  object-fit: contain;
   object-position: center;
   background: #14080c;
 }
@@ -2293,7 +2294,8 @@ body.has-custom-cursor .inline-player-wrap * {
 }
 
 .royal-cinema-frame[data-playing="true"] .arch-crown,
-.royal-cinema-frame[data-playing="true"] .corner-ornament {
+.royal-cinema-frame[data-playing="true"] .corner-ornament,
+.royal-cinema-frame[data-playing="true"] ~ .atelier-wax-seal {
   opacity: 0;
   pointer-events: none;
 }
@@ -2948,6 +2950,12 @@ body.has-custom-cursor .inline-player-wrap * {
     bottom: -16px;
     width: 74px;
     height: 74px;
+  }
+
+  .inline-close-btn {
+    width: 36px;
+    height: 36px;
+    font-size: 1.25rem;
   }
 
   .editorial-ribbon {

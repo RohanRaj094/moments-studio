@@ -32,7 +32,7 @@ window.PORTFOLIO_CONFIG = {
     thumbnail: "assets/hero-film-frame.jpg",
     description:
       "A curated montage of emotional vows, royal celebrations, marigold-lit rituals, and intimate Sangeet moments—crafted with bespoke sound design and warm 35mm colour grading.",
-    videoUrl: "assets/videos/hero-showreel.mp4?v=3"
+    videoUrl: "assets/videos/hero-showreel.mp4?v=4"
   },
 
   /**
@@ -49,7 +49,7 @@ window.PORTFOLIO_CONFIG = {
       thumbnail: "assets/film-highlight.jpg",
       description:
         "A refined royal wedding invitation shoot highlighting handcrafted stationery textures, elegant motion reveals, and warm editorial tones.",
-      videoUrl: "assets/videos/invitation-shoot.mp4?v=3"
+      videoUrl: "assets/videos/invitation-shoot.mp4?v=4"
     },
     {
       id: "film-highlight",
@@ -71,7 +71,7 @@ window.PORTFOLIO_CONFIG = {
       thumbnail: "assets/hero-film-frame.jpg",
       description:
         "An intimate pre-wedding edit capturing natural couple chemistry, gentle slow-motion framing, and soulful music pacing.",
-      videoUrl: "assets/videos/prewedding-film.mp4?v=3"
+      videoUrl: "assets/videos/prewedding-film.mp4?v=4"
     },
     {
       id: "film-haldi",
