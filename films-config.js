@@ -13,12 +13,15 @@ window.PORTFOLIO_CONFIG = {
   studio: {
     monogram: "M'S",
     name: "Moments' Studio",
+    founderName: "Aman Kashyap",
     tagline: "Luxury Indian Wedding Film & Reel Editing",
     phoneNumber: "+917634827734",
     phoneDisplay: "+91 76348 27734",
     whatsappNumber: "917634827734", // Country code + number, digits only (no + or spaces)
     whatsappDisplay: "+91 76348 27734",
-    email: "hello@momentsstudio.in"
+    email: "studioformoments@gmail.com",
+    instagramHandle: "@studioformoments",
+    instagramUrl: "https://www.instagram.com/studioformoments/"
   },
 
   heroShowreel: {

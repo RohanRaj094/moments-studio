@@ -19,6 +19,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   setTextAll("[data-studio-monogram]", studio.monogram);
   setTextAll("[data-studio-name]", studio.name);
+  setTextAll("[data-founder-name]", studio.founderName);
   setTextAll("[data-studio-tagline]", studio.tagline);
 
   const yearEl = document.getElementById("year");
@@ -29,7 +30,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const cleanPhone = String(studio.whatsappNumber).replace(/\D/g, "");
     const message = topic
       ? `Hi ${studio.name || "Moments' Studio"}, I would like to enquire about ${topic}.`
-      : `Hi ${studio.name || "Moments' Studio"}, I would like to enquire about wedding video editing.`;
+      : "Hello! I visited your portfolio and would love to discuss a wedding video editing project with you.";
     const waUrl = `https://wa.me/${cleanPhone}?text=${encodeURIComponent(message)}`;
     document.querySelectorAll("[data-whatsapp-link]").forEach((el) => {
       el.href = waUrl;
@@ -46,16 +47,32 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   if (studio.phoneNumber || studio.phoneDisplay) {
-    document.querySelectorAll("[data-phone-display]").forEach((el) => {
+    document.querySelectorAll("[data-phone-link]").forEach((el) => {
       if (studio.phoneNumber) el.href = `tel:${studio.phoneNumber}`;
+    });
+    document.querySelectorAll("[data-phone-display]").forEach((el) => {
+      if (el.tagName === "A" && studio.phoneNumber) el.href = `tel:${studio.phoneNumber}`;
       if (studio.phoneDisplay) el.textContent = studio.phoneDisplay;
     });
   }
 
   if (studio.email) {
-    document.querySelectorAll("[data-studio-email]").forEach((el) => {
+    document.querySelectorAll("[data-email-link]").forEach((el) => {
       el.href = `mailto:${studio.email}`;
+    });
+    document.querySelectorAll("[data-studio-email]").forEach((el) => {
+      if (el.tagName === "A") el.href = `mailto:${studio.email}`;
       el.textContent = studio.email;
+    });
+  }
+
+  if (studio.instagramUrl || studio.instagramHandle) {
+    document.querySelectorAll("[data-instagram-link]").forEach((el) => {
+      if (studio.instagramUrl) el.href = studio.instagramUrl;
+    });
+    document.querySelectorAll("[data-studio-instagram]").forEach((el) => {
+      if (el.tagName === "A" && studio.instagramUrl) el.href = studio.instagramUrl;
+      if (studio.instagramHandle) el.textContent = studio.instagramHandle;
     });
   }
 
@@ -188,24 +205,159 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   /* ------------------------------------------------------------------------
-     2. MOBILE NAVIGATION DRAWER
+     2. SCROLL-RESPONSIVE LUXURY HEADER, ACTIVE NAV & MOBILE DRAWER
      ------------------------------------------------------------------------ */
+  const siteHeader = document.getElementById("siteHeader");
   const navToggle = document.getElementById("navToggle");
   const siteNav = document.getElementById("siteNav");
+  const navTargets = document.querySelectorAll("[data-nav-target]");
+  const spyIds = ["work", "services", "process", "contact"];
+  const spySections = spyIds
+    .map((id) => ({ id, el: document.getElementById(id) }))
+    .filter((entry) => entry.el);
+
+  const closeMobileMenu = () => {
+    if (!siteNav || !navToggle) return;
+    siteNav.classList.remove("open");
+    navToggle.classList.remove("is-open");
+    navToggle.setAttribute("aria-expanded", "false");
+  };
 
   if (navToggle && siteNav) {
-    navToggle.addEventListener("click", () => {
-      const isOpen = siteNav.classList.toggle("open");
-      navToggle.setAttribute("aria-expanded", String(isOpen));
+    navToggle.addEventListener("click", (event) => {
+      event.stopPropagation();
+      const willOpen = !siteNav.classList.contains("open");
+      siteNav.classList.toggle("open", willOpen);
+      navToggle.classList.toggle("is-open", willOpen);
+      navToggle.setAttribute("aria-expanded", String(willOpen));
+      if (willOpen && langMenu && !langMenu.hidden) {
+        langMenu.hidden = true;
+        if (langBtn) langBtn.setAttribute("aria-expanded", "false");
+      }
     });
 
-    siteNav.querySelectorAll("a").forEach((link) => {
-      link.addEventListener("click", () => {
-        siteNav.classList.remove("open");
-        navToggle.setAttribute("aria-expanded", "false");
+    if (langBtn) {
+      langBtn.addEventListener("click", () => {
+        if (siteNav.classList.contains("open")) closeMobileMenu();
       });
+    }
+
+    document.addEventListener("click", (event) => {
+      if (siteNav.classList.contains("open") && siteHeader && !siteHeader.contains(event.target)) {
+        closeMobileMenu();
+      }
+    });
+
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && siteNav.classList.contains("open")) {
+        closeMobileMenu();
+        navToggle.focus();
+      }
     });
   }
+
+  let isHeaderScrolled = false;
+  let lastActiveNavId = null;
+  let headerScrollRaf = null;
+
+  const setActiveNavItem = (activeId) => {
+    if (activeId === lastActiveNavId) return;
+    lastActiveNavId = activeId;
+
+    navTargets.forEach((el) => {
+      const isMatch = Boolean(activeId) && el.dataset.navTarget === activeId;
+      el.classList.toggle("is-active", isMatch);
+      if (isMatch) {
+        el.setAttribute("aria-current", "location");
+      } else {
+        el.removeAttribute("aria-current");
+      }
+    });
+  };
+
+  const updateHeaderAndNavState = () => {
+    headerScrollRaf = null;
+    const y = window.scrollY || window.pageYOffset || 0;
+
+    if (siteHeader) {
+      if (!isHeaderScrolled && y > 80) {
+        isHeaderScrolled = true;
+        siteHeader.classList.add("is-scrolled");
+      } else if (isHeaderScrolled && y < 20) {
+        isHeaderScrolled = false;
+        siteHeader.classList.remove("is-scrolled");
+      }
+    }
+
+    if (spySections.length && navTargets.length) {
+      const firstTop = spySections[0].el.offsetTop;
+      const probeOffset = Math.min(220, window.innerHeight * 0.28);
+      const nearBottom =
+        window.innerHeight + y >= document.documentElement.scrollHeight - 48;
+
+      let activeId = "";
+      if (nearBottom) {
+        activeId = spySections[spySections.length - 1].id;
+      } else if (y + probeOffset >= firstTop) {
+        const probeY = y + probeOffset;
+        for (let i = 0; i < spySections.length; i++) {
+          if (spySections[i].el.offsetTop <= probeY) {
+            activeId = spySections[i].id;
+          }
+        }
+      }
+      setActiveNavItem(activeId);
+    }
+  };
+
+  const scheduleHeaderUpdate = () => {
+    if (headerScrollRaf !== null) return;
+    headerScrollRaf = requestAnimationFrame(updateHeaderAndNavState);
+  };
+
+  window.addEventListener("scroll", scheduleHeaderUpdate, { passive: true });
+  window.addEventListener(
+    "resize",
+    () => {
+      if (window.innerWidth > 900) closeMobileMenu();
+      scheduleHeaderUpdate();
+    },
+    { passive: true }
+  );
+  updateHeaderAndNavState();
+
+  // Smooth anchor scrolling with header clearance
+  document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
+    anchor.addEventListener("click", (event) => {
+      const href = anchor.getAttribute("href");
+      if (!href || href === "#") return;
+
+      closeMobileMenu();
+
+      if (href === "#top") {
+        event.preventDefault();
+        window.scrollTo({ top: 0, behavior: prefersReducedMotion ? "auto" : "smooth" });
+        try {
+          history.replaceState(null, "", window.location.pathname + window.location.search);
+        } catch (_) {}
+        return;
+      }
+
+      const target = document.querySelector(href);
+      if (!target) return;
+
+      event.preventDefault();
+      const clearance = window.innerWidth <= 900 ? 74 : 84;
+      const top = Math.max(
+        0,
+        target.getBoundingClientRect().top + (window.scrollY || window.pageYOffset || 0) - clearance
+      );
+      window.scrollTo({ top, behavior: prefersReducedMotion ? "auto" : "smooth" });
+      try {
+        history.replaceState(null, "", href);
+      } catch (_) {}
+    });
+  });
 
   /* ------------------------------------------------------------------------
      3. FAST NATIVE INTERSECTION OBSERVER REVEALS (ZERO BLOCKING LIBRARIES)
@@ -395,8 +547,29 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-  // Gold Ripple on Click + Hover Sheen
+  // Gold Ripple on Click + Cursor-Following Glow
   document.querySelectorAll(".gold-ripple").forEach((el) => {
+    if (isDesktopPointer && !prefersReducedMotion) {
+      let rippleRect = null;
+      el.addEventListener("mouseenter", () => {
+        rippleRect = el.getBoundingClientRect();
+      });
+      el.addEventListener(
+        "mousemove",
+        (event) => {
+          if (!rippleRect) rippleRect = el.getBoundingClientRect();
+          const x = event.clientX - rippleRect.left;
+          const y = event.clientY - rippleRect.top;
+          el.style.setProperty("--mx", `${x.toFixed(1)}px`);
+          el.style.setProperty("--my", `${y.toFixed(1)}px`);
+        },
+        { passive: true }
+      );
+      el.addEventListener("mouseleave", () => {
+        rippleRect = null;
+      });
+    }
+
     el.addEventListener("click", (event) => {
       if (prefersReducedMotion) return;
       const rect = el.getBoundingClientRect();

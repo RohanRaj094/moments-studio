@@ -15,9 +15,10 @@
     href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Manrope:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap"
     rel="stylesheet"
   />
-  <link rel="stylesheet" href="styles.css?v=20261218e" />
+  <meta name="author" content="Aman Kashyap" />
+  <link rel="stylesheet" href="styles.css?v=20261219g" />
 </head>
-<body>
+<body id="top">
   <!-- Floating Indian Flower Petals Canvas -->
   <canvas id="petalsCanvas" class="petals-canvas" aria-hidden="true"></canvas>
 
@@ -126,62 +127,93 @@
   </svg>
 
   <!-- Header / Navigation -->
-  <header class="site-header" id="top">
-    <div class="container nav-container">
-      <a href="#top" class="brand" aria-label="Moments' Studio Home">
-        <span class="brand-crest">
-          <img
-            src="assets/moments-logo.svg?v=20261217"
-            alt="Moments' Studio Logo"
-            class="brand-logo-svg"
-          />
-        </span>
-        <span class="brand-text">
-          <span class="brand-name" data-studio-name>Moments' Studio</span>
-          <span class="brand-sub" data-studio-tagline data-i18n="brandSub">
-            Indian Wedding Film &amp; Reel Atelier
+  <header class="site-header" id="siteHeader">
+    <div class="header-bar">
+      <div class="container nav-container">
+        <a href="#top" class="brand" aria-label="Moments' Studio Home">
+          <span class="brand-crest">
+            <img
+              src="assets/moments-logo.svg?v=20261217"
+              alt="Moments' Studio Logo"
+              class="brand-logo-svg"
+            />
           </span>
-        </span>
-      </a>
-
-      <div class="nav-right">
-        <a href="#work" class="header-films-btn magnetic-btn gold-ripple" data-magnetic>
-          <span data-i18n="heroBtnWatch">Watch Featured Films</span>
-        </a>
-        <a href="#contact" class="header-book-btn magnetic-btn gold-ripple" data-magnetic>
-          <span data-i18n="heroBtnBook">Book Your Edit</span>
+          <span class="brand-text">
+            <span class="brand-name" data-studio-name>Moments' Studio</span>
+            <span class="brand-sub" data-studio-tagline data-i18n="brandSub">
+              Indian Wedding Film &amp; Reel Atelier
+            </span>
+          </span>
         </a>
 
-        <!-- "i" Language Switcher (English / Hindi / Hinglish) -->
-        <div class="lang-switcher" id="langSwitcher">
+        <nav class="site-nav" id="siteNav" aria-label="Primary Navigation">
+          <a href="#work" class="nav-link" data-nav-target="work" data-i18n="navFilms">Films</a>
+          <a href="#services" class="nav-link" data-nav-target="services" data-i18n="navServices">Services</a>
+          <a href="#process" class="nav-link" data-nav-target="process" data-i18n="navProcess">How It Works</a>
+          <a
+            href="#contact"
+            class="nav-link nav-link-mobile"
+            data-nav-target="contact"
+            data-i18n="heroBtnBook"
+          >
+            Book Your Edit
+          </a>
+        </nav>
+
+        <div class="nav-right">
+          <a
+            href="#contact"
+            class="header-book-btn magnetic-btn gold-ripple"
+            data-magnetic
+            data-nav-target="contact"
+          >
+            <span data-i18n="heroBtnBook">Book Your Edit</span>
+          </a>
+
+          <!-- "i" Language Switcher (English / Hindi / Hinglish) -->
+          <div class="lang-switcher" id="langSwitcher">
+            <button
+              type="button"
+              class="lang-btn gold-ripple"
+              id="langBtn"
+              aria-haspopup="true"
+              aria-expanded="false"
+              aria-label="Change Language (English, Hindi, Hinglish)"
+              title="Change Language"
+            >
+              <span class="lang-i-icon" aria-hidden="true">i</span>
+              <span class="lang-code" id="langCode">EN</span>
+            </button>
+
+            <div class="lang-menu" id="langMenu" role="menu" hidden>
+              <p class="lang-menu-title">Select Language</p>
+              <button type="button" class="lang-option active" data-lang="en" role="menuitem">
+                <span>English</span>
+                <small>EN</small>
+              </button>
+              <button type="button" class="lang-option" data-lang="hi" role="menuitem">
+                <span>हिन्दी (Hindi)</span>
+                <small>हिं</small>
+              </button>
+              <button type="button" class="lang-option" data-lang="hinglish" role="menuitem">
+                <span>Hinglish</span>
+                <small>HIN</small>
+              </button>
+            </div>
+          </div>
+
           <button
             type="button"
-            class="lang-btn gold-ripple"
-            id="langBtn"
-            aria-haspopup="true"
+            class="nav-toggle"
+            id="navToggle"
+            aria-controls="siteNav"
             aria-expanded="false"
-            aria-label="Change Language (English, Hindi, Hinglish)"
-            title="Change Language"
+            aria-label="Toggle navigation menu"
           >
-            <span class="lang-i-icon" aria-hidden="true">i</span>
-            <span class="lang-code" id="langCode">EN</span>
+            <span></span>
+            <span></span>
+            <span></span>
           </button>
-
-          <div class="lang-menu" id="langMenu" role="menu" hidden>
-            <p class="lang-menu-title">Select Language</p>
-            <button type="button" class="lang-option active" data-lang="en" role="menuitem">
-              <span>English</span>
-              <small>EN</small>
-            </button>
-            <button type="button" class="lang-option" data-lang="hi" role="menuitem">
-              <span>हिन्दी (Hindi)</span>
-              <small>हिं</small>
-            </button>
-            <button type="button" class="lang-option" data-lang="hinglish" role="menuitem">
-              <span>Hinglish</span>
-              <small>HIN</small>
-            </button>
-          </div>
         </div>
       </div>
     </div>
@@ -335,6 +367,11 @@
             <svg class="lotus-icon" viewBox="0 0 100 56"><use href="#ornament-lotus" /></svg>
             <span class="line"></span>
           </div>
+
+          <p class="hero-byline reveal-stagger">
+            <span class="hero-byline-kicker" data-i18n="heroBylinePrefix">Curated by</span>
+            <span class="hero-byline-name" data-founder-name>Aman Kashyap</span>
+          </p>
 
           <div class="hero-highlights reveal-stagger">
             <div class="highlight-item">
@@ -965,65 +1002,8 @@
       </div>
     </section>
 
-    <!-- Testimonials Section -->
-    <section class="section section-maroon textile-surface" id="testimonials">
-      <div class="container">
-        <div class="section-header section-header-center reveal-up">
-          <p class="eyebrow eyebrow-gold" data-i18n="testEyebrow">
-            Kind Words (Editable Placeholders)
-          </p>
-          <h2 data-i18n-html="testTitle">Notes from <em>Couples &amp; Studios</em></h2>
-          <p class="section-note" data-i18n="testNote">
-            Replace these editable placeholders with genuine feedback once your featured wedding
-            clients and partner studios share their reviews.
-          </p>
-        </div>
-
-        <div class="testimonials-grid">
-          <blockquote class="testimonial-card reveal-card">
-            <span class="quote-mark" aria-hidden="true">&ldquo;</span>
-            <p class="testimonial-role" data-i18n="test1Role">Couple Testimonial Placeholder</p>
-            <p class="testimonial-text" data-i18n="test1Text">
-              [Editable placeholder: Add a real couple’s reaction to watching their wedding highlight
-              film or hearing their vows woven together.]
-            </p>
-            <footer>
-              <strong data-i18n="test1Name">[Couple Names — e.g. Couple Client]</strong>
-              <span data-i18n="test1City">[Wedding City / Destination]</span>
-            </footer>
-          </blockquote>
-
-          <blockquote class="testimonial-card reveal-card">
-            <span class="quote-mark" aria-hidden="true">&ldquo;</span>
-            <p class="testimonial-role" data-i18n="test2Role">Photographer Testimonial Placeholder</p>
-            <p class="testimonial-text" data-i18n="test2Text">
-              [Editable placeholder: Add a wedding photographer’s note on how your reels or
-              teasers matched their visual aesthetic and helped their delivery timeline.]
-            </p>
-            <footer>
-              <strong data-i18n="test2Name">[Photographer Name]</strong>
-              <span data-i18n="test2City">[Photography Brand / Location]</span>
-            </footer>
-          </blockquote>
-
-          <blockquote class="testimonial-card reveal-card">
-            <span class="quote-mark" aria-hidden="true">&ldquo;</span>
-            <p class="testimonial-role" data-i18n="test3Role">Wedding Studio Testimonial Placeholder</p>
-            <p class="testimonial-text" data-i18n="test3Text">
-              [Editable placeholder: Add a wedding filmmaking studio’s review covering your
-              multi-cam sync, colour consistency, and remote reliability.]
-            </p>
-            <footer>
-              <strong data-i18n="test3Name">[Wedding Studio Name]</strong>
-              <span data-i18n="test3City">[India / International Partner Studio]</span>
-            </footer>
-          </blockquote>
-        </div>
-      </div>
-    </section>
-
     <!-- Direct Contact / Book Your Edit -->
-    <section class="section" id="contact">
+    <section class="section contact-section" id="contact" aria-labelledby="contactHeading">
       <div class="container">
         <div class="contact-solo-card reveal-up">
           <svg class="corner-ornament corner-tl" viewBox="0 0 80 80" aria-hidden="true">
@@ -1039,11 +1019,11 @@
             <use href="#ornament-corner" />
           </svg>
 
-          <p class="eyebrow" data-i18n="contactEyebrow">Begin the Conversation</p>
-          <h2 data-i18n-html="contactTitle">Book Your <em>Edit</em></h2>
+          <p class="eyebrow contact-eyebrow" data-i18n="contactEyebrow">Begin the Conversation</p>
+          <h2 id="contactHeading" data-i18n-html="contactTitle">Book Your <em>Edit</em></h2>
           <p class="contact-lead" data-i18n="contactLead">
-            Reach out directly via Phone, WhatsApp, or email to discuss your wedding film, reel, or
-            studio collaboration.
+            Let's create something beautiful together. Get in touch to discuss your wedding films,
+            cinematic reels, or creative collaborations.
           </p>
 
           <div class="ornament-divider" aria-hidden="true">
@@ -1054,45 +1034,87 @@
 
           <div class="contact-actions-stack">
             <a
-              href="https://wa.me/917634827734?text=Hi%20Moments%27%20Studio%2C%20I%20would%20like%20to%20enquire%20about%20wedding%20video%20editing."
+              href="https://wa.me/917634827734?text=Hello%21%20I%20visited%20your%20portfolio%20and%20would%20love%20to%20discuss%20a%20wedding%20video%20editing%20project%20with%20you."
               target="_blank"
               rel="noopener noreferrer"
               class="btn btn-whatsapp magnetic-btn gold-ripple"
               data-magnetic
               data-whatsapp-link
             >
-              <svg viewBox="0 0 24 24" aria-hidden="true">
+              <svg class="whatsapp-icon" viewBox="0 0 24 24" aria-hidden="true">
                 <path
-                  d="M20.5 11.8a8.5 8.5 0 0 1-12.5 7.5L3.5 20.5l1.3-4.3A8.5 8.5 0 1 1 20.5 11.8Z"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="1.7"
-                  stroke-linejoin="round"
+                  d="M12 2.2a9.75 9.75 0 0 0-8.43 14.66L2.3 21.7l4.98-1.25A9.75 9.75 0 1 0 12 2.2Zm0 17.78a8.02 8.02 0 0 1-4.08-1.12l-.29-.17-2.95.74.79-2.88-.19-.3a8.04 8.04 0 1 1 6.72 3.73Zm4.41-6.02c-.24-.12-1.43-.7-1.65-.78-.22-.08-.38-.12-.54.12-.16.24-.62.78-.76.94-.14.16-.28.18-.52.06-.24-.12-1.02-.38-1.94-1.2-.72-.64-1.2-1.43-1.34-1.67-.14-.24-.01-.37.11-.49.11-.11.24-.28.36-.42.12-.14.16-.24.24-.4.08-.16.04-.3-.02-.42-.06-.12-.54-1.3-.74-1.78-.19-.47-.39-.4-.54-.41h-.46c-.16 0-.42.06-.64.3-.22.24-.84.82-.84 2s.86 2.32.98 2.48c.12.16 1.69 2.58 4.1 3.62.57.25 1.02.4 1.37.51.58.18 1.1.16 1.52.1.46-.07 1.43-.58 1.63-1.15.2-.56.2-1.05.14-1.15-.06-.1-.22-.16-.46-.28Z"
+                  fill="currentColor"
                 />
               </svg>
               <span data-i18n="whatsappBtn">Message on WhatsApp</span>
             </a>
 
-            <div class="contact-meta-cards">
-              <div class="meta-card">
-                <span data-i18n="lblPhoneMeta">Phone</span>
-                <a href="tel:+917634827734" data-phone-display>
-                  +91 76348 27734
-                </a>
-              </div>
-              <div class="meta-card">
-                <span data-i18n="lblWhatsappMeta">WhatsApp</span>
-                <a href="https://wa.me/917634827734" target="_blank" rel="noopener noreferrer" data-whatsapp-display>
-                  +91 76348 27734
-                </a>
-              </div>
-              <div class="meta-card">
-                <span data-i18n="lblEmailMeta">Email</span>
-                <a href="mailto:hello@momentsstudio.in" data-studio-email>
-                  hello@momentsstudio.in
-                </a>
-              </div>
+            <div class="contact-cards-grid">
+              <a
+                href="tel:+917634827734"
+                class="contact-card gold-ripple reveal-card"
+                data-phone-link
+              >
+                <span class="contact-card-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.58 2.81.7A2 2 0 0 1 22 16.92Z" />
+                  </svg>
+                </span>
+                <span class="contact-card-body">
+                  <span class="contact-card-label" data-i18n="lblCallUs">Call Us</span>
+                  <span class="contact-card-value" data-phone-display>+91 76348 27734</span>
+                </span>
+              </a>
+
+              <a
+                href="https://www.instagram.com/studioformoments/"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="contact-card gold-ripple reveal-card"
+                data-instagram-link
+              >
+                <span class="contact-card-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="2.5" y="2.5" width="19" height="19" rx="5" />
+                    <circle cx="12" cy="12" r="4.2" />
+                    <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" />
+                  </svg>
+                </span>
+                <span class="contact-card-body">
+                  <span class="contact-card-label" data-i18n="lblInstagramUs">Instagram</span>
+                  <span class="contact-card-value" data-studio-instagram>@studioformoments</span>
+                </span>
+              </a>
+
+              <a
+                href="mailto:studioformoments@gmail.com"
+                class="contact-card gold-ripple reveal-card"
+                data-email-link
+              >
+                <span class="contact-card-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="2" y="4" width="20" height="16" rx="2.5" />
+                    <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+                  </svg>
+                </span>
+                <span class="contact-card-body">
+                  <span class="contact-card-label" data-i18n="lblEmailUs">Email Us</span>
+                  <span class="contact-card-value" data-studio-email>studioformoments@gmail.com</span>
+                </span>
+              </a>
             </div>
+          </div>
+
+          <div class="contact-signature">
+            <span class="contact-signature-line" aria-hidden="true"></span>
+            <p class="contact-signature-text">
+              <span class="contact-signature-name" data-founder-name>Aman Kashyap</span>
+              <span class="contact-signature-sep" aria-hidden="true">&bull;</span>
+              <span class="contact-signature-role" data-i18n="contactFounderRole">
+                Founder &amp; Lead Wedding Film Editor
+              </span>
+            </p>
           </div>
         </div>
       </div>
@@ -1120,15 +1142,16 @@
         <a href="#contact" data-i18n="navBook">Book an Edit</a>
       </div>
       <p class="footer-copy">
-        &copy; <span id="year"></span> <span data-studio-name>Moments' Studio</span>.
+        &copy; <span id="year"></span> <span data-studio-name>Moments' Studio</span>
+        <span class="footer-by">&bull; <span data-founder-name>Aman Kashyap</span></span>.
         <span data-i18n="footerCopySuffix">Crafted for timeless wedding stories.</span>
       </p>
     </div>
   </footer>
 
   <!-- Lightweight Zero-Dependency Config, Translations & Interactions -->
-  <script src="films-config.js?v=20261218e" defer></script>
-  <script src="i18n.js?v=20261218e" defer></script>
-  <script src="script.js?v=20261218e" defer></script>
+  <script src="films-config.js?v=20261219f" defer></script>
+  <script src="i18n.js?v=20261219f" defer></script>
+  <script src="script.js?v=20261219f" defer></script>
 </body>
 </html>

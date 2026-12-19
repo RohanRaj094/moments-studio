@@ -18,6 +18,7 @@ window.PORTFOLIO_I18N = {
     heroTitle: "Every Wedding Deserves a <em>Timeless Story.</em>",
     heroLead:
       "Transforming beautiful wedding moments into cinematic memories through thoughtful storytelling, elegant editing and emotional filmmaking.",
+    heroBylinePrefix: "Curated by",
     heroBtnWatch: "Watch Featured Films",
     heroBtnBook: "Book Your Edit",
     heroStat1Kicker: "Specialized Craft",
@@ -189,37 +190,15 @@ window.PORTFOLIO_I18N = {
     pkg3Li3: "Cinematic Trailer + Wedding Reels bundle",
     pkg3Li4: "Priority studio turnaround & white-label delivery",
 
-    testEyebrow: "Kind Words (Editable Placeholders)",
-    testTitle: "Notes from <em>Couples &amp; Studios</em>",
-    testNote:
-      "Replace these editable placeholders with genuine feedback once your featured wedding clients and partner studios share their reviews.",
-
-    test1Role: "Couple Testimonial Placeholder",
-    test1Text:
-      "[Editable placeholder: Add a real couple’s reaction to watching their wedding highlight film or hearing their vows woven together.]",
-    test1Name: "[Couple Names — e.g. Couple Client]",
-    test1City: "[Wedding City / Destination]",
-
-    test2Role: "Photographer Testimonial Placeholder",
-    test2Text:
-      "[Editable placeholder: Add a wedding photographer’s note on how your reels or teasers matched their visual aesthetic and helped their delivery timeline.]",
-    test2Name: "[Photographer Name]",
-    test2City: "[Photography Brand / Location]",
-
-    test3Role: "Wedding Studio Testimonial Placeholder",
-    test3Text:
-      "[Editable placeholder: Add a wedding filmmaking studio’s review covering your multi-cam sync, colour consistency, and remote reliability.]",
-    test3Name: "[Wedding Studio Name]",
-    test3City: "[India / International Partner Studio]",
-
     contactEyebrow: "Begin the Conversation",
     contactTitle: "Book Your <em>Edit</em>",
     contactLead:
-      "Reach out directly via Phone, WhatsApp, or email to discuss your wedding film, reel, or studio collaboration.",
+      "Let's create something beautiful together. Get in touch to discuss your wedding films, cinematic reels, or creative collaborations.",
     whatsappBtn: "Message on WhatsApp",
-    lblPhoneMeta: "Phone",
-    lblWhatsappMeta: "WhatsApp",
-    lblEmailMeta: "Email",
+    lblCallUs: "Call Us",
+    lblInstagramUs: "Instagram",
+    lblEmailUs: "Email Us",
+    contactFounderRole: "Founder & Lead Wedding Film Editor",
 
     formEyebrow: "Project Enquiry Card",
     lblName: "Name",
@@ -257,6 +236,7 @@ window.PORTFOLIO_I18N = {
     heroTitle: "हर शादी एक <em>अमर कहानी</em> की हकदार है।",
     heroLead:
       "सोची-समझी स्टोरीटेलिंग, शानदार एडिटिंग और भावनात्मक फ़िल्ममेकिंग के ज़रिए आपकी शादी के खूबसूरत पलों को सिनेमैटिक यादों में बदलते हैं।",
+    heroBylinePrefix: "प्रस्तुतकर्ता",
     heroBtnWatch: "चुनिंदा फ़िल्में देखें",
     heroBtnBook: "अपना एडिट बुक करें",
     heroStat1Kicker: "विशेष अनुभव",
@@ -428,37 +408,15 @@ window.PORTFOLIO_I18N = {
     pkg3Li3: "सिनेमैटिक ट्रेलर + वेडिंग रील्स बंडल",
     pkg3Li4: "प्रायोरिटी डिलीवरी और व्हाइट-लेबल सपोर्ट",
 
-    testEyebrow: "सराहना (बदलने योग्य प्लेसहोल्डर)",
-    testTitle: "कपल्स और <em>स्टूडियोज़ के विचार</em>",
-    testNote:
-      "अपने असली वेडिंग क्लाइंट्स और पार्टनर फ़ोटोग्राफ़र्स के रिव्यू मिलने के बाद इन प्लेसहोल्डर टेक्स्ट को बदलें।",
-
-    test1Role: "कपल टेस्टिमोनियल प्लेसहोल्डर",
-    test1Text:
-      "[बदलने योग्य उदाहरण: यहाँ किसी असली कपल का अनुभव जोड़ें कि उन्हें अपनी वेडिंग हाइलाइट फ़िल्म देखकर कैसा महसूस हुआ।]",
-    test1Name: "[कपल का नाम — उदाहरण: क्लाइंट]",
-    test1City: "[शहर / वेडिंग लोकेशन]",
-
-    test2Role: "फ़ोटोग्राफ़र टेस्टिमोनियल प्लेसहोल्डर",
-    test2Text:
-      "[बदलने योग्य उदाहरण: यहाँ किसी वेडिंग फ़ोटोग्राफ़र की प्रतिक्रिया जोड़ें कि आपकी रील्स या टीज़र उनके ब्रांड के साथ कैसे मेल खाए।]",
-    test2Name: "[फ़ोटोग्राफ़र का नाम]",
-    test2City: "[फ़ोटोग्राफ़ी स्टूडियो / शहर]",
-
-    test3Role: "वेडिंग स्टूडियो टेस्टिमोनियल प्लेसहोल्डर",
-    test3Text:
-      "[बदलने योग्य उदाहरण: यहाँ किसी वेडिंग फ़िल्म स्टूडियो का रिव्यू जोड़ें—जैसे मल्टी-कैम सिंक, कलर ग्रेडिंग और समय पर डिलीवरी।]",
-    test3Name: "[वेडिंग स्टूडियो का नाम]",
-    test3City: "[भारत / इंटरनेशनल पार्टनर]",
-
     contactEyebrow: "बातचीत शुरू करें",
     contactTitle: "अपना एडिट <em>बुक करें</em>",
     contactLead:
-      "अपनी वेडिंग फ़िल्म, रील या स्टूडियो कोलैबोरेशन के लिए सीधे फ़ोन, WhatsApp या ईमेल पर संपर्क करें।",
+      "आइए मिलकर कुछ खूबसूरत रचें। अपनी वेडिंग फ़िल्मों, सिनेमैटिक रील्स या क्रिएटिव कोलैबोरेशन के लिए संपर्क करें।",
     whatsappBtn: "WhatsApp पर मैसेज करें",
-    lblPhoneMeta: "फ़ोन",
-    lblWhatsappMeta: "व्हाट्सऐप",
-    lblEmailMeta: "ईमेल",
+    lblCallUs: "कॉल करें",
+    lblInstagramUs: "इंस्टाग्राम",
+    lblEmailUs: "ईमेल करें",
+    contactFounderRole: "फ़ाउंडर एवं लीड वेडिंग फ़िल्म एडिटर",
 
     formEyebrow: "प्रोजेक्ट इन्क्वायरी कार्ड",
     lblName: "नाम",
@@ -496,6 +454,7 @@ window.PORTFOLIO_I18N = {
     heroTitle: "Har Shaadi Ek <em>Timeless Story</em> Deserve Karti Hai.",
     heroLead:
       "Thoughtful storytelling, crisp editing aur emotional filmmaking ke saath hum aapki shaadi ke khoobsurat moments ko ek yaadgaar cinematic film mein badalte hain.",
+    heroBylinePrefix: "Curated by",
     heroBtnWatch: "Featured Films Dekhein",
     heroBtnBook: "Apna Edit Book Karein",
     heroStat1Kicker: "Specialised Craft",
@@ -667,37 +626,15 @@ window.PORTFOLIO_I18N = {
     pkg3Li3: "Cinematic Trailer + Wedding Reels bundle",
     pkg3Li4: "Priority studio turnaround & white-label delivery",
 
-    testEyebrow: "Kind Words (Editable Placeholders)",
-    testTitle: "Couples &amp; Studios ke <em>Words</em>",
-    testNote:
-      "Jab aapke real wedding clients aur partner photographers reviews dein, tab in editable placeholders ko replace kar dein.",
-
-    test1Role: "Couple Testimonial Placeholder",
-    test1Text:
-      "[Editable placeholder: Yahan real couple ka feedback add karein ki unhe apni wedding highlight film dekh kar kaisa laga.]",
-    test1Name: "[Couple Names — e.g. Couple Client]",
-    test1City: "[Wedding City / Destination]",
-
-    test2Role: "Photographer Testimonial Placeholder",
-    test2Text:
-      "[Editable placeholder: Yahan kisi wedding photographer ka review add karein ki aapki reels ya teasers unke style se kaise match hui.]",
-    test2Name: "[Photographer Name]",
-    test2City: "[Photography Brand / City]",
-
-    test3Role: "Wedding Studio Testimonial Placeholder",
-    test3Text:
-      "[Editable placeholder: Yahan wedding studio ka review add karein—multi-cam sync, colour grading aur timely delivery ke baare mein.]",
-    test3Name: "[Wedding Studio Name]",
-    test3City: "[India / International Partner Studio]",
-
     contactEyebrow: "Baat Shuru Karein",
     contactTitle: "Book Your <em>Edit</em>",
     contactLead:
-      "Apni wedding film, reel ya studio collaboration ke liye seedha Phone, WhatsApp ya email par contact karein.",
+      "Aaiye milkar kuch khoobsurat banayein. Apni wedding films, cinematic reels ya creative collaborations ke liye contact karein.",
     whatsappBtn: "WhatsApp Par Message Karein",
-    lblPhoneMeta: "Phone",
-    lblWhatsappMeta: "WhatsApp",
-    lblEmailMeta: "Email",
+    lblCallUs: "Call Us",
+    lblInstagramUs: "Instagram",
+    lblEmailUs: "Email Us",
+    contactFounderRole: "Founder & Lead Wedding Film Editor",
 
     formEyebrow: "Project Enquiry Card",
     lblName: "Naam / Studio Name",
